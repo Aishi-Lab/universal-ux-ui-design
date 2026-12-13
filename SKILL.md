@@ -23,6 +23,7 @@ One workflow for designing new interfaces, redesigning existing ones, and auditi
 - `scripts/moodboard.py` — several reference URLs → moodboard/index.html with palettes, fonts, sizes and desktop/mobile screenshots side by side.
 - `scripts/remix_design.py` — turn extracted references into your own palette (new accent hue, re-tinted neutrals, Kanit + Montserrat) → feed to make_tokens.py.
 - `scripts/visual_qa.py` — screenshots at 360/768/1280/1920 and checks overflow, clipped (incl. Thai) text, tight Thai line-height, small tap targets, tiny text, missing alt/labels, plus an axe-core WCAG scan.
+- `scripts/learn_from_sites.py` — learns patterns from many professional sites (seed list in `references/pro-sites.txt`, extend to 1,000+) and writes `references/learned/learned-patterns.md`: real medians for type scale, line height, radius, spacing, accent hues, dark share, and how rare AI tells are, per category.
 - `scripts/design_data.py` — shared palettes, styles and color math used by the scripts.
 
 Scripts need Python 3; screenshots, moodboard shots and visual_qa need `pip install playwright && playwright install chromium`; axe uses `npm i -g axe-core` or loads from CDN.
@@ -67,6 +68,9 @@ Sketch 5 directions in one line each, ordered from most expected to most unexpec
 Pick from or combine the families in `references/styles.md`. Write a 2 to 3 sentence design statement: mood, references, why it fits this audience.
 
 ## 3. Build the design system first
+
+If `references/learned/learned-patterns.md` exists, read it first and start from the medians for this product category (scale ratio, line height, radius, spacing), then push toward the chosen direction. If it doesn't exist and the person wants evidence-based choices, offer to run `python3 scripts/learn_from_sites.py references/pro-sites.txt -o references/learned -j 8` (needs internet; about 1–3 s per site).
+
 
 Define tokens before any screen, as CSS variables or theme tokens:
 - **Type**: Kanit + Montserrat per `references/typography.md`. Modular scale, max 3 to 4 sizes per screen, tabular numbers for data.

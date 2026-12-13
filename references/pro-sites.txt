@@ -1,0 +1,208 @@
+# Seed list of professional websites for learn_from_sites.py
+# Format: URL | category. Add your own lines to reach 1,000 (e.g. from award galleries you browse).
+# Sites change; failed or blocked sites are skipped automatically.
+
+# --- saas ---
+https://linear.app | saas
+https://stripe.com | saas
+https://vercel.com | saas
+https://notion.so | saas
+https://figma.com | saas
+https://framer.com | saas
+https://raycast.com | saas
+https://github.com | saas
+https://slack.com | saas
+https://dropbox.com | saas
+https://atlassian.com | saas
+https://asana.com | saas
+https://airtable.com | saas
+https://miro.com | saas
+https://loom.com | saas
+https://calendly.com | saas
+https://intercom.com | saas
+https://zendesk.com | saas
+https://hubspot.com | saas
+https://mailchimp.com | saas
+https://webflow.com | saas
+https://squarespace.com | saas
+https://shopify.com | saas
+https://cal.com | saas
+https://resend.com | saas
+https://supabase.com | saas
+https://planetscale.com | saas
+https://netlify.com | saas
+https://render.com | saas
+https://railway.app | saas
+https://fly.io | saas
+https://sentry.io | saas
+https://posthog.com | saas
+https://mixpanel.com | saas
+https://amplitude.com | saas
+https://segment.com | saas
+https://twilio.com | saas
+https://cloudflare.com | saas
+https://fastly.com | saas
+https://digitalocean.com | saas
+https://basecamp.com | saas
+https://hey.com | saas
+https://things.cool | saas
+https://todoist.com | saas
+https://superhuman.com | saas
+https://arc.net | saas
+https://1password.com | saas
+https://pitch.com | saas
+https://height.app | saas
+https://retool.com | saas
+https://zapier.com | saas
+
+# --- devtool ---
+https://deno.com | devtool
+https://bun.sh | devtool
+https://astro.build | devtool
+https://nextjs.org | devtool
+https://svelte.dev | devtool
+https://vuejs.org | devtool
+https://tailwindcss.com | devtool
+https://prisma.io | devtool
+https://docker.com | devtool
+https://hashicorp.com | devtool
+https://jetbrains.com | devtool
+https://postman.com | devtool
+https://gitlab.com | devtool
+https://replit.com | devtool
+https://codesandbox.io | devtool
+https://warp.dev | devtool
+https://zed.dev | devtool
+https://tauri.app | devtool
+https://rust-lang.org | devtool
+https://go.dev | devtool
+
+# --- fintech ---
+https://wise.com | fintech
+https://revolut.com | fintech
+https://monzo.com | fintech
+https://mercury.com | fintech
+https://brex.com | fintech
+https://ramp.com | fintech
+https://plaid.com | fintech
+https://robinhood.com | fintech
+https://klarna.com | fintech
+https://adyen.com | fintech
+https://n26.com | fintech
+https://chime.com | fintech
+https://wealthfront.com | fintech
+https://betterment.com | fintech
+
+# --- ecommerce ---
+https://apple.com | ecommerce
+https://aesop.com | ecommerce
+https://allbirds.com | ecommerce
+https://glossier.com | ecommerce
+https://everlane.com | ecommerce
+https://patagonia.com | ecommerce
+https://muji.com | ecommerce
+https://uniqlo.com | ecommerce
+https://ikea.com | ecommerce
+https://hay.dk | ecommerce
+https://vitra.com | ecommerce
+https://nike.com | ecommerce
+https://on.com | ecommerce
+https://bellroy.com | ecommerce
+https://nativeunion.com | ecommerce
+https://teenage.engineering | ecommerce
+https://nothing.tech | ecommerce
+https://dyson.com | ecommerce
+https://sonos.com | ecommerce
+https://bang-olufsen.com | ecommerce
+https://leica-camera.com | ecommerce
+
+# --- editorial ---
+https://nytimes.com | editorial
+https://theguardian.com | editorial
+https://bbc.com | editorial
+https://ft.com | editorial
+https://economist.com | editorial
+https://wired.com | editorial
+https://theverge.com | editorial
+https://newyorker.com | editorial
+https://bloomberg.com | editorial
+https://axios.com | editorial
+https://vox.com | editorial
+https://theatlantic.com | editorial
+https://monocle.com | editorial
+https://kinfolk.com | editorial
+https://itsnicethat.com | editorial
+https://dezeen.com | editorial
+
+# --- portfolio ---
+https://pentagram.com | portfolio
+https://collinsdesign.com | portfolio
+https://wolffolins.com | portfolio
+https://ideo.com | portfolio
+https://frog.co | portfolio
+https://manualcreative.com | portfolio
+https://koto.studio | portfolio
+https://ragged-edge.com | portfolio
+https://locomotive.ca | portfolio
+https://activetheory.net | portfolio
+https://basicagency.com | portfolio
+https://instrument.com | portfolio
+
+# --- food ---
+https://sweetgreen.com | food
+https://bluebottlecoffee.com | food
+https://stumptowncoffee.com | food
+https://oatly.com | food
+https://tonyschocolonely.com | food
+https://graza.co | food
+https://omsom.com | food
+https://fishwife.com | food
+
+# --- luxury ---
+https://hermes.com | luxury
+https://chanel.com | luxury
+https://aman.com | luxury
+https://rolex.com | luxury
+https://bottegaveneta.com | luxury
+https://celine.com | luxury
+https://acnestudios.com | luxury
+https://cos.com | luxury
+
+# --- wellness ---
+https://headspace.com | wellness
+https://calm.com | wellness
+https://oura.com | wellness
+https://whoop.com | wellness
+https://hims.com | wellness
+https://ritual.com | wellness
+
+# --- education ---
+https://duolingo.com | education
+https://khanacademy.org | education
+https://brilliant.org | education
+https://coursera.org | education
+https://masterclass.com | education
+
+# --- thai ---
+https://scb.co.th | thai
+https://kasikornbank.com | thai
+https://lineman.line.me | thai
+https://agoda.com | thai
+https://central.co.th | thai
+https://siamdiscovery.co.th | thai
+https://tourismthailand.org | thai
+
+# --- community ---
+https://discord.com | community
+https://reddit.com | community
+https://dribbble.com | community
+https://behance.net | community
+https://medium.com | community
+https://substack.com | community
+https://producthunt.com | community
+
+# --- dashboard ---
+https://grafana.com | dashboard
+https://datadoghq.com | dashboard
+https://metabase.com | dashboard
+https://tableau.com | dashboard
