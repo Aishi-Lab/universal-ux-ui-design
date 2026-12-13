@@ -35,6 +35,8 @@ RULES = [
      "Emoji used as icon/decoration"),
     ("hype-copy", 6, r"\b(unlock|seamless(ly)?|elevate|revolutioni[sz]e|supercharge|effortless(ly)?|empower|next-level|game[- ]chang(er|ing)|cutting-edge|unleash)\b",
      "Hype/filler copy; say something specific"),
+    ("hype-copy-th", 6, r"ปลดล็อก|ยกระดับ|ไร้รอยต่อ|ปฏิวัติวงการ|เหนือระดับ|ครบจบในที่เดียว|ขับเคลื่อนด้วย ?AI|ล้ำสมัย|ทรงพลัง",
+     "Thai hype/filler copy; say something specific"),
     ("placeholder", 6, r"\b(john doe|jane doe|acme( inc| corp)?|lorem ipsum)\b",
      "Placeholder name/text in output"),
     ("em-dash", 2, "—",

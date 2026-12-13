@@ -17,6 +17,16 @@ One workflow for designing new interfaces, redesigning existing ones, and auditi
 - `scripts/extract_design.py` — give it a URL (or saved HTML file) and it pulls the site's design system: colors, fonts, sizes, radii, shadows, spacing, breakpoints, CSS variables, page structure; writes DESIGN.md. Optional full-page screenshots with Playwright.
 - `scripts/anti_slop_check.py` — automatic scan of HTML/CSS/JSX for AI-look patterns and contrast problems; gives an AI-look score.
 
+- `scripts/make_tokens.py` — generate tokens.css, tailwind.config.js, WordPress theme.json and tokens.json from a product type + style (or your own colors, or a remix).
+- `scripts/contrast_matrix.py` — WCAG check of every text/background pair in a palette, with suggested fixes; optional HTML matrix.
+- `scripts/compare_designs.py` — before/after AI-look report for a redesign.
+- `scripts/moodboard.py` — several reference URLs → moodboard/index.html with palettes, fonts, sizes and desktop/mobile screenshots side by side.
+- `scripts/remix_design.py` — turn extracted references into your own palette (new accent hue, re-tinted neutrals, Kanit + Montserrat) → feed to make_tokens.py.
+- `scripts/visual_qa.py` — screenshots at 360/768/1280/1920 and checks overflow, clipped (incl. Thai) text, tight Thai line-height, small tap targets, tiny text, missing alt/labels, plus an axe-core WCAG scan.
+- `scripts/design_data.py` — shared palettes, styles and color math used by the scripts.
+
+Scripts need Python 3; screenshots, moodboard shots and visual_qa need `pip install playwright && playwright install chromium`; axe uses `npm i -g axe-core` or loads from CDN.
+
 Read the reference files when you reach the step that needs them, not all at once.
 
 ## House fonts (default)
@@ -30,7 +40,9 @@ Load both from Google Fonts or self-host. Put them in one font stack so mixed Th
 ## 0. Pick the mode
 
 If the person gives a link to a site they like (or want redesigned), start with:
-`python3 scripts/extract_design.py <url> -o DESIGN.md --screenshot shot.png`
+`python3 scripts/extract_design.py <url> -o DESIGN.md --json ref.json --screenshot shot.png`
+With several reference links, use `python3 scripts/moodboard.py <url1> <url2> ... -o moodboard` instead and show the person moodboard/index.html.
+To base the palette on references without copying them: `python3 scripts/remix_design.py ref.json -o remix.json`, then `make_tokens.py --from-json remix.json`.
 (drop `--screenshot` if Playwright isn't installed). Read DESIGN.md and the screenshots, note what makes the reference work, then continue below. Learn from references; never copy logos, brand names, images or text. If fetching fails (blocked site or no network), ask the person to save the page as HTML or send a screenshot.
 
 
@@ -62,6 +74,8 @@ Define tokens before any screen, as CSS variables or theme tokens:
 - **Space**: 4 or 8 px base scale. Group with space before borders or cards.
 - **Shape**: one radius scale and one shadow scale matching the direction; shadows tinted, not pure black.
 - **Motion**: 150 to 250 ms UI feedback, ease-out entering, ease-in leaving, respect prefers-reduced-motion.
+
+Generate them with `python3 scripts/make_tokens.py --product <type> --style <style> -o tokens` (`--list` shows options), then check with `python3 scripts/contrast_matrix.py --tokens tokens/tokens.json` and fix any text pair below AA.
 
 ## 4. Structure, components and UX rules
 
@@ -110,12 +124,13 @@ Add at least two signature details from the chosen direction: a distinctive grid
 1. If the design is code (HTML/CSS/JSX/TSX/Vue/Svelte), run:
    `python3 scripts/anti_slop_check.py <file-or-folder>`
    It prints each finding with file and line, contrast failures, and an AI-look score 0 to 100 (lower is better: 0–29 distinctive, 30–59 some generic patterns, 60+ reads as AI-made). If the design is an image or description, score it by hand with the step 5 list.
-2. Review with `references/ux-checklist.md`: hierarchy, consistency with tokens, accessibility, states, responsiveness, copy, performance.
-3. Report issues ranked by user impact: what is wrong, why it matters, the concrete fix.
+2. If the page can be opened (URL or HTML file), run `python3 scripts/visual_qa.py <url-or-file> -o qa` and look at the screenshots and report.
+3. Review with `references/ux-checklist.md`: hierarchy, consistency with tokens, accessibility, states, responsiveness, copy, performance.
+4. Report issues ranked by user impact: what is wrong, why it matters, the concrete fix.
 
 ## 8. Deliver
 
 - Show the design statement and tokens briefly, then the design.
-- For redesigns, list what changed and why (before → after), plus before/after AI-look score when the script ran.
+- For redesigns, list what changed and why (before → after), plus `python3 scripts/compare_designs.py <old> <new> --md compare.md` for the before/after AI-look report.
 - Code: tokens in one place, semantic markup, renders without console errors. Re-run the script; it should score under 30.
 - Offer 1 to 2 bolder alternatives only if the person seems unsure.

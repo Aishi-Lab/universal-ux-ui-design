@@ -260,6 +260,22 @@ def write_md(src, page, d, comp, css_files):
     return "\n".join(L)
 
 
+def extract(source, screenshot=None):
+    """Return (src, page, tokens, computed, css_files). Raises on fetch failure."""
+    src = source
+    if not os.path.exists(src) and not re.match(r"https?://", src):
+        src = "https://" + src
+    print(f"Fetching {src} ...", file=sys.stderr)
+    html = fetch(src)
+    page = PageParser()
+    page.feed(html)
+    base = src if re.match(r"https?://", src) else "file://" + os.path.abspath(src)
+    css, files = gather_css(base, page)
+    d = analyze(css + "\n" + "\n".join(page.css_links))
+    comp = computed_styles(src, screenshot) if screenshot is not None or os.environ.get("EXTRACT_COMPUTED") else None
+    return src, page, d, comp, files
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("source")
@@ -268,20 +284,10 @@ def main():
     ap.add_argument("--screenshot")
     a = ap.parse_args()
 
-    src = a.source
-    if not os.path.exists(src) and not re.match(r"https?://", src):
-        src = "https://" + src
-    print(f"Fetching {src} ...", file=sys.stderr)
     try:
-        html = fetch(src)
+        src, page, d, comp, files = extract(a.source, a.screenshot)
     except Exception as e:
         sys.exit(f"Could not fetch page: {e}\n(If the site blocks scripts or the network is restricted, save the page as HTML and pass the file.)")
-    page = PageParser()
-    page.feed(html)
-    base = src if re.match(r"https?://", src) else "file://" + os.path.abspath(src)
-    css, files = gather_css(base, page)
-    d = analyze(css + "\n" + "\n".join(page.css_links))
-    comp = computed_styles(src, a.screenshot) if a.screenshot is not None or os.environ.get("EXTRACT_COMPUTED") else None
     with open(a.out, "w", encoding="utf-8") as f:
         f.write(write_md(src, page, d, comp, files))
     if a.json:
