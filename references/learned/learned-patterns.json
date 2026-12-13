@@ -1,0 +1,306 @@
+{
+ "sites_total": 144,
+ "sites_professional": 141,
+ "fonts": [
+  [
+   "Inter",
+   11
+  ],
+  [
+   "Geist Mono",
+   3
+  ],
+  [
+   "Noto Sans JP",
+   3
+  ],
+  [
+   "Helvetica Neue",
+   3
+  ],
+  [
+   "Noto Sans",
+   3
+  ],
+  [
+   "JetBrains Mono",
+   3
+  ],
+  [
+   "GT America",
+   2
+  ],
+  [
+   "object-fit: cover",
+   2
+  ],
+  [
+   "Roboto",
+   2
+  ],
+  [
+   "Martian Mono",
+   2
+  ],
+  [
+   "IBM Plex Mono",
+   2
+  ],
+  [
+   "swiper-icons",
+   2
+  ],
+  [
+   "Georgia",
+   2
+  ],
+  [
+   "Charlie Text",
+   2
+  ],
+  [
+   "Charlie Display",
+   2
+  ],
+  [
+   "Montserrat",
+   2
+  ],
+  [
+   "Space Mono",
+   2
+  ],
+  [
+   "Super Sans VF",
+   1
+  ],
+  [
+   "Super Serif VF",
+   1
+  ],
+  [
+   "Inter Variable",
+   1
+  ],
+  [
+   "Berkeley Mono",
+   1
+  ],
+  [
+   "Maison Neue Book",
+   1
+  ],
+  [
+   "Maison Neue",
+   1
+  ],
+  [
+   "Roboto Mono",
+   1
+  ],
+  [
+   "balto",
+   1
+  ],
+  [
+   "STK Bureau Sans",
+   1
+  ],
+  [
+   "FT Kunst Grotesk",
+   1
+  ],
+  [
+   "Dyson Futura Regular",
+   1
+  ],
+  [
+   "Futura Thai",
+   1
+  ],
+  [
+   "Labil",
+   1
+  ]
+ ],
+ "pairs": [
+  [
+   "Super Sans VF + Super Serif VF",
+   1
+  ],
+  [
+   "Inter Variable + Berkeley Mono",
+   1
+  ],
+  [
+   "Maison Neue Book + Maison Neue",
+   1
+  ],
+  [
+   "Roboto Mono + balto",
+   1
+  ],
+  [
+   "STK Bureau Sans + FT Kunst Grotesk",
+   1
+  ],
+  [
+   "Dyson Futura Regular + Futura Thai",
+   1
+  ],
+  [
+   "Labil + Bradford",
+   1
+  ],
+  [
+   "ABCOracle-797018b588059137 + ABCOracle-797018b588059137 fallback: Arial",
+   1
+  ],
+  [
+   "Phonic + Capsule Sans Text",
+   1
+  ],
+  [
+   "Geist Mono + GeistSans",
+   1
+  ],
+  [
+   "Vanilla Sans + Noto Sans JP",
+   1
+  ],
+  [
+   "europa + Helvetica Neue",
+   1
+  ],
+  [
+   "gtStandardMono + ibmPlexMono",
+   1
+  ],
+  [
+   "ABC Diatype Regular + ABC Marfa Regular",
+   1
+  ],
+  [
+   "GT Flexa + GT Flexa Mono",
+   1
+  ],
+  [
+   "GT America + GT America Light",
+   1
+  ],
+  [
+   "SharpGrotesk + AtlasGrotesk",
+   1
+  ],
+  [
+   "Canva Sans + Noto Sans",
+   1
+  ],
+  [
+   "AdyenMono + AdyenTPJ",
+   1
+  ],
+  [
+   "Headspace Apercu + object-fit: cover",
+   1
+  ]
+ ],
+ "accent_hues": [
+  [
+   "blue",
+   59
+  ],
+  [
+   "red",
+   18
+  ],
+  [
+   "orange",
+   15
+  ],
+  [
+   "green",
+   15
+  ],
+  [
+   "purple",
+   11
+  ],
+  [
+   "yellow",
+   8
+  ],
+  [
+   "teal/cyan",
+   8
+  ],
+  [
+   "magenta/pink",
+   1
+  ]
+ ],
+ "radius": [
+  [
+   "5–8",
+   53
+  ],
+  [
+   "1–4",
+   38
+  ],
+  [
+   "17+",
+   17
+  ],
+  [
+   "9–16",
+   16
+  ],
+  [
+   "0 (sharp)",
+   1
+  ]
+ ],
+ "breakpoints": [
+  [
+   "768px",
+   75
+  ],
+  [
+   "1024px",
+   63
+  ],
+  [
+   "767px",
+   52
+  ],
+  [
+   "1280px",
+   47
+  ],
+  [
+   "1200px",
+   45
+  ],
+  [
+   "640px",
+   44
+  ],
+  [
+   "480px",
+   37
+  ],
+  [
+   "1440px",
+   35
+  ],
+  [
+   "600px",
+   33
+  ],
+  [
+   "1023px",
+   24
+  ]
+ ]
+}
