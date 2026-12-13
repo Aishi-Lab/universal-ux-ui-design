@@ -1,10 +1,10 @@
 {
  "sites_total": 144,
- "sites_professional": 141,
+ "sites_professional": 142,
  "fonts": [
   [
    "Inter",
-   11
+   13
   ],
   [
    "Geist Mono",
@@ -28,10 +28,6 @@
   ],
   [
    "GT America",
-   2
-  ],
-  [
-   "object-fit: cover",
    2
   ],
   [
@@ -121,6 +117,10 @@
   [
    "Labil",
    1
+  ],
+  [
+   "Bradford",
+   1
   ]
  ],
  "pairs": [
@@ -153,7 +153,7 @@
    1
   ],
   [
-   "ABCOracle-797018b588059137 + ABCOracle-797018b588059137 fallback: Arial",
+   "ABCOracle-797018b588059137 + ABCOtto-478c268553af3f8b",
    1
   ],
   [
@@ -201,14 +201,14 @@
    1
   ],
   [
-   "Headspace Apercu + object-fit: cover",
+   "Headspace Apercu + Apercu Pro Mono",
    1
   ]
  ],
  "accent_hues": [
   [
    "blue",
-   59
+   60
   ],
   [
    "red",
@@ -216,15 +216,15 @@
   ],
   [
    "orange",
-   15
+   16
   ],
   [
    "green",
-   15
+   16
   ],
   [
    "purple",
-   11
+   10
   ],
   [
    "yellow",
@@ -242,11 +242,11 @@
  "radius": [
   [
    "5–8",
-   53
+   54
   ],
   [
    "1–4",
-   38
+   39
   ],
   [
    "17+",
@@ -268,7 +268,7 @@
   ],
   [
    "1024px",
-   63
+   65
   ],
   [
    "767px",
@@ -292,11 +292,11 @@
   ],
   [
    "1440px",
-   35
+   36
   ],
   [
    "600px",
-   33
+   32
   ],
   [
    "1023px",
