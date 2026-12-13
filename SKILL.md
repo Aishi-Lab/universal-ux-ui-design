@@ -1,0 +1,121 @@
+---
+name: universal-ux-ui-design
+description: Design or redesign any UI/UX (web, app, landing page, dashboard) so it looks intentional and human-made, not generic AI. Use for new designs, redesigns, and design audits.
+---
+
+# Universal UX/UI Design
+
+One workflow for designing new interfaces, redesigning existing ones, and auditing them. Goal: work that a good human designer would sign, with a clear point of view, solid UX, and none of the tells of AI-generated UI.
+
+## Files in this skill
+
+- `references/typography.md` — the house fonts (Kanit + Montserrat), how to pair and size them, ready-made CSS.
+- `references/palettes.md` — palettes by product type and aesthetic direction, with contrast-safe text colors.
+- `references/styles.md` — aesthetic directions with concrete token values.
+- `references/ux-checklist.md` — full UX, accessibility and state checklist for reviews.
+- `references/ui-components.md` — how to design each component (buttons, forms, nav, cards, tables, modals, states) and page layouts (landing, pricing, dashboard, app, auth, product, article, portfolio), plus grid defaults.
+- `scripts/extract_design.py` — give it a URL (or saved HTML file) and it pulls the site's design system: colors, fonts, sizes, radii, shadows, spacing, breakpoints, CSS variables, page structure; writes DESIGN.md. Optional full-page screenshots with Playwright.
+- `scripts/anti_slop_check.py` — automatic scan of HTML/CSS/JSX for AI-look patterns and contrast problems; gives an AI-look score.
+
+Read the reference files when you reach the step that needs them, not all at once.
+
+## House fonts (default)
+
+Unless the person asks otherwise, use:
+- **Kanit** for Thai text and for display/headlines (Thai or mixed).
+- **Montserrat** for Latin text, UI labels, numbers and English headlines.
+
+Load both from Google Fonts or self-host. Put them in one font stack so mixed Thai/English lines render correctly. See `references/typography.md` for weights, scale, line-height and the CSS. Do not swap in Inter, Roboto, Poppins or Arial as a default.
+
+## 0. Pick the mode
+
+If the person gives a link to a site they like (or want redesigned), start with:
+`python3 scripts/extract_design.py <url> -o DESIGN.md --screenshot shot.png`
+(drop `--screenshot` if Playwright isn't installed). Read DESIGN.md and the screenshots, note what makes the reference work, then continue below. Learn from references; never copy logos, brand names, images or text. If fetching fails (blocked site or no network), ask the person to save the page as HTML or send a screenshot.
+
+
+- **New design**: steps 1 to 6, then 8.
+- **Redesign**: run the Audit (step 7) on the existing design first, including the script. List what to keep (brand assets, content, working flows), then steps 1 to 6, then 8.
+- **Audit only**: step 7, report findings ranked by impact.
+
+## 1. Understand before drawing
+
+Write down briefly:
+- **Product and audience**: who uses it, in what context, what they want to get done.
+- **Product type**: SaaS, e-commerce, portfolio, editorial, dashboard, booking, community, restaurant, education, internal tool, etc. It sets defaults for structure and density (see `references/palettes.md`).
+- **Constraints**: stack, brand assets, languages, accessibility, performance.
+- **The memorability question**: what one thing should a user remember?
+
+If missing details would change the result a lot, ask up to 3 short questions. Otherwise state assumptions and go.
+
+## 2. Generate directions, then escape the obvious
+
+Sketch 5 directions in one line each, ordered from most expected to most unexpected. The first one or two are the "AI default zone": don't choose them unless plain and safe truly fits (then make it plain on purpose, with excellent craft).
+
+Pick from or combine the families in `references/styles.md`. Write a 2 to 3 sentence design statement: mood, references, why it fits this audience.
+
+## 3. Build the design system first
+
+Define tokens before any screen, as CSS variables or theme tokens:
+- **Type**: Kanit + Montserrat per `references/typography.md`. Modular scale, max 3 to 4 sizes per screen, tabular numbers for data.
+- **Color**: tinted neutral ramp (never pure #000 on #fff), one accent used sparingly, semantic colors. WCAG AA: 4.5:1 body text, 3:1 large text and UI parts.
+- **Space**: 4 or 8 px base scale. Group with space before borders or cards.
+- **Shape**: one radius scale and one shadow scale matching the direction; shadows tinted, not pure black.
+- **Motion**: 150 to 250 ms UI feedback, ease-out entering, ease-in leaving, respect prefers-reduced-motion.
+
+## 4. Structure, components and UX rules
+
+Use `references/ui-components.md` for component specs and the layout pattern of the page type.
+
+
+- One primary action per screen, visually dominant.
+- Hierarchy readable in under 3 seconds.
+- Layout follows content: no marketing hero in dashboards, no automatic three-card feature row.
+- Design every state: empty, loading (skeletons matching final layout), error (what happened and what to do), success, partial data, long and short text.
+- Forms: labels above fields, validate after blur, clear error text, correct input types and autocomplete.
+- Touch targets ≥ 44×44 px, visible focus, keyboard navigation, semantic HTML.
+- Mobile first; check 360, 768, 1280, 1920 px.
+- Performance: font-display: swap, only load the font weights used, responsive images, animate transform/opacity only.
+
+Full list: `references/ux-checklist.md`.
+
+## 5. Anti-AI-look rules (must pass)
+
+Avoid unless there is a specific stated reason:
+- Purple-to-blue / purple-to-pink gradients as identity
+- Inter, Roboto, Arial, Poppins as unconsidered defaults
+- Glassmorphism everywhere, blurry blobs, glowing orbs
+- Every container a rounded card with the same big radius and soft shadow
+- Three equal centered feature cards with icons on top
+- Emoji as icons; mixed icon sets
+- Gradient text on headlines
+- Hype copy: Unlock, Seamless, Elevate, Revolutionize, Supercharge, Effortlessly, Empower, Next-level, Game-changer
+- Placeholder names (John Doe, Acme, Lorem ipsum) in final output
+- Fake stats or testimonials presented as real
+- Bounce/elastic easing everywhere, animations on every scroll
+- Pure black shadows, pure #000 on #fff
+- Em dashes scattered through UI copy
+
+Add at least two signature details from the chosen direction: a distinctive grid break, a meaningful texture or pattern, a custom illustration style, a precise micro-interaction, Kanit set very large and tight as a graphic element, real content-driven imagery.
+
+## 6. Copy that sounds human
+
+- Specific beats clever: concrete nouns, real numbers the person supplied.
+- Buttons name the action ("จองโต๊ะ", "Book a table"), not "Submit" everywhere.
+- Short sentences, active voice, no hype words.
+- Thai copy: use the thai-natural-writing skill if available; avoid translated-English phrasing.
+
+## 7. Audit
+
+1. If the design is code (HTML/CSS/JSX/TSX/Vue/Svelte), run:
+   `python3 scripts/anti_slop_check.py <file-or-folder>`
+   It prints each finding with file and line, contrast failures, and an AI-look score 0 to 100 (lower is better: 0–29 distinctive, 30–59 some generic patterns, 60+ reads as AI-made). If the design is an image or description, score it by hand with the step 5 list.
+2. Review with `references/ux-checklist.md`: hierarchy, consistency with tokens, accessibility, states, responsiveness, copy, performance.
+3. Report issues ranked by user impact: what is wrong, why it matters, the concrete fix.
+
+## 8. Deliver
+
+- Show the design statement and tokens briefly, then the design.
+- For redesigns, list what changed and why (before → after), plus before/after AI-look score when the script ran.
+- Code: tokens in one place, semantic markup, renders without console errors. Re-run the script; it should score under 30.
+- Offer 1 to 2 bolder alternatives only if the person seems unsure.
