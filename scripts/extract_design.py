@@ -31,14 +31,45 @@ from html.parser import HTMLParser
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 13_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
 
 
+def _ssl_context():
+    import ssl
+    try:
+        import certifi  # pip install certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except ImportError:
+        return ssl.create_default_context()
+
+
+_CTX = None
+
+
 def fetch(url, timeout=20):
+    """Download text. Uses certifi if installed; on macOS certificate errors falls back to the
+    system curl (which uses the Mac keychain), so python.org installs work without extra setup."""
+    global _CTX
     if os.path.exists(url):
         return open(url, encoding="utf-8", errors="ignore").read()
+    if _CTX is None:
+        _CTX = _ssl_context()
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        raw = r.read()
-        cs = r.headers.get_content_charset() or "utf-8"
-    return raw.decode(cs, errors="ignore")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout, context=_CTX) as r:
+            raw = r.read()
+            cs = r.headers.get_content_charset() or "utf-8"
+        return raw.decode(cs, errors="ignore")
+    except Exception as e:
+        if "CERTIFICATE_VERIFY_FAILED" not in str(e) and "SSL" not in str(e):
+            raise
+        import shutil
+        import subprocess
+        curl = shutil.which("curl")
+        if not curl:
+            raise
+        r = subprocess.run([curl, "-sSL", "--compressed", "-m", str(timeout), "-A", UA, url],
+                           capture_output=True)
+        if r.returncode != 0:
+            raise RuntimeError(f"curl failed: {r.stderr.decode(errors='ignore')[:120]}")
+        return r.stdout.decode("utf-8", errors="ignore")
 
 
 class PageParser(HTMLParser):
