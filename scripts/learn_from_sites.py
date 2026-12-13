@@ -71,7 +71,7 @@ def px(v, base=16):
 def ai_tells(t):
     score = 0
     cols = [c for c, _ in t["colors"]]
-    purple = sum(1 for c in cols[:10] if 0.65 <= hls(c)[0] <= 0.92 and hls(c)[2] > .35)
+    purple = sum(1 for c in cols[:10] if 0.70 <= hls(c)[0] <= 0.80 and hls(c)[2] > .35)
     score += 15 if purple else 0
     score += 10 if t["gradients"] > 6 else 0
     score += 8 if t["backdrop_blur"] > 2 else 0
@@ -83,14 +83,17 @@ def ai_tells(t):
 def summarize(url, cat, t):
     sizes = sorted({round(p) for s, _ in t["font_sizes"] if (p := px(s)) and 10 <= p <= 120})
     ratios = [b / a for a, b in zip(sizes, sizes[1:]) if 1.05 < b / a < 1.8]
-    lhs = [float(v) for v, _ in t["line_heights"] if re.fullmatch(r"\d*\.?\d+", v) and 1 <= float(v) <= 2.2]
+    b = t.get("base", {})
+    blh = b.get("line-height", "")
+    lhs = [float(blh)] if re.fullmatch(r"\d*\.?\d+", blh or "") and 1 <= float(blh) <= 2.4 else \
+          [float(v) for v, _ in t["line_heights"] if re.fullmatch(r"\d*\.?\d+", v) and 1.3 <= float(v) <= 2.2]
     radii = [p for v, n in t["border_radius"] for p in [px(v.split()[0])] * n if p is not None and p < 100]
     spaces = [p for v, n in t["spacing"] for p in [px(v)] * n if p and p > 0]
     fams = [f.strip("'\"") for f, _ in t["font_families"] if f.strip("'\"").lower() not in GENERIC][:3]
     cols = [c for c, _ in t["colors"]]
     sat = [c for c in cols if hls(c)[2] > .35 and .2 < hls(c)[1] < .8]
-    bg = t["background_colors"][0][0] if t["background_colors"] else (cols[0] if cols else "#ffffff")
-    txt = t["text_colors"][0][0] if t["text_colors"] else "#111111"
+    bg = b.get("background-color") or "#ffffff"
+    txt = b.get("color") or max([c for c, _ in t["text_colors"]] or ["#111111"], key=lambda c: contrast(c, bg))
     score, purple = ai_tells(t)
     return {
         "url": url, "category": cat, "ai_score": score, "purple": purple,
@@ -102,9 +105,9 @@ def summarize(url, cat, t):
         "shadows": sum(n for _, n in t["box_shadows"]),
         "spacing_base": 8 if spaces and sum(1 for s in spaces if s % 8 == 0) / len(spaces) > .6 else 4 if spaces and sum(1 for s in spaces if s % 4 == 0) / len(spaces) > .7 else None,
         "accent": sat[0] if sat else None, "accent_hue": round(hls(sat[0])[0] * 360) if sat else None,
-        "bg": bg, "text": txt, "dark": luminance(bg) < .2, "text_contrast": round(contrast(txt, bg), 2),
+        "bg": bg, "text": txt, "base_known": bool(b.get("color")), "dark": luminance(bg) < .2, "text_contrast": round(contrast(txt, bg), 2),
         "gradients": t["gradients"], "blur": t["backdrop_blur"], "grid": t["uses_grid"], "flex": t["uses_flex"],
-        "breakpoints": t["breakpoints"], "n_colors": len(cols),
+        "breakpoints": t["breakpoints"], "n_colors": t.get("n_unique_colors", len(cols)),
     }
 
 
@@ -161,21 +164,21 @@ def aggregate(rows, out):
          "## Typography",
          f"- Base body size: {dist([r['base_size'] for r in pro], '{:.0f}px')}",
          f"- Type scale ratio between steps: {dist([r['scale_ratio'] for r in pro], '{:.2f}')}",
-         f"- Body line height: {dist([r['line_height'] for r in pro], '{:.2f}')}",
+         f"- Body line height (body rule, else ≥1.3 values): {dist([r['line_height'] for r in pro], '{:.2f}')}",
          f"- Number of distinct font sizes: {dist([len(r['sizes']) for r in pro])}",
          "- Most used families: " + ", ".join(f"{f} ({c})" for f, c in fonts.most_common(15)),
          "- Common pairings: " + ", ".join(f"{p} ({c})" for p, c in pairs.most_common(10)), "",
          "## Color",
          f"- Dark-background sites: {pct(sum(r['dark'] for r in pro), n)}",
-         f"- Main text contrast: {dist([r['text_contrast'] for r in pro], '{:.1f}:1')}",
+         f"- Body text contrast (sites with body colors set in CSS): {dist([r['text_contrast'] for r in pro if r.get('base_known')], '{:.1f}:1')}",
          f"- Distinct colors in CSS: {dist([r['n_colors'] for r in pro])}",
          "- Accent hue families: " + ", ".join(f"{h} {pct(c, sum(hues.values()))}" for h, c in hues.most_common()),
-         f"- Sites with a purple accent among top colors: {pct(sum(r['purple'] for r in pro), n)} (all sites: {pct(sum(r['purple'] for r in rows), len(rows))})",
-         f"- Sites using more than 6 gradients: {pct(sum(r['gradients'] > 6 for r in pro), n)}", "",
+         f"- Sites whose main accent is purple/violet: {pct(sum(r['purple'] for r in pro), n)} (all sites: {pct(sum(r['purple'] for r in rows), len(rows))})",
+         f"- Gradients defined in CSS (>6; includes unused framework rules): {pct(sum(r['gradients'] > 6 for r in pro), n)}", "",
          "## Shape, depth, space",
          "- Typical corner radius: " + ", ".join(f"{b} px {pct(c, sum(radius_buckets.values()))}" for b, c in radius_buckets.most_common()),
          f"- Sites with no box-shadow: {pct(sum(r['shadows'] == 0 for r in pro), n)}",
-         f"- Backdrop blur used: {pct(sum(r['blur'] > 0 for r in pro), n)}",
+         f"- Backdrop blur defined in CSS (often menus/modals only): {pct(sum(r['blur'] > 0 for r in pro), n)}",
          f"- Spacing on an 8 px grid: {pct(sum(r['spacing_base'] == 8 for r in pro), n)}, 4 px grid: {pct(sum(r['spacing_base'] == 4 for r in pro), n)}",
          f"- CSS grid in use: {pct(sum(r['grid'] > 0 for r in pro), n)}",
          "- Common breakpoints: " + ", ".join(f"{b} ({c})" for b, c in bps.most_common(8)), ""]

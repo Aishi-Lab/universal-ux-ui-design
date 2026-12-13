@@ -174,6 +174,27 @@ def analyze(css):
         if c:
             colors[c] += 1
     out["colors"] = colors.most_common(24)
+    out["n_unique_colors"] = len(colors)
+    # base styles from body/html/:root rules (what most text actually uses)
+    base = {}
+    for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+        sels = [x.strip() for x in sel.split(",")]
+        if not any(x in ("body", "html", ":root", "html body") for x in sels):
+            continue
+        for prop in ("color", "background-color", "background", "font-family", "font-size", "line-height"):
+            m = re.search(r"(?:^|;|\s)" + prop + r"\s*:\s*([^;]+)", body)
+            if m and prop not in base:
+                v = m.group(1).strip()
+                if prop in ("color", "background-color", "background"):
+                    c = re.search(r"#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)", v)
+                    v = norm_color(c.group(0)) if c else None
+                    if not v:
+                        continue
+                    prop = "background-color" if prop == "background" else prop
+                    if prop in base:
+                        continue
+                base[prop] = v
+    out["base"] = base
 
     bg = Counter(norm_color(c) for c in re.findall(r"background(?:-color)?\s*:\s*(#[0-9a-fA-F]{3,8}|rgba?\([^)]*\))", css))
     fg = Counter(norm_color(c) for c in re.findall(r"(?<![\w-])color\s*:\s*(#[0-9a-fA-F]{3,8}|rgba?\([^)]*\))", css))
@@ -185,7 +206,7 @@ def analyze(css):
     fams = Counter()
     for v in re.findall(r"font-family\s*:\s*([^;}{]+)", css):
         first = v.split(",")[0].strip().strip("'\"")
-        if not first.startswith("var("):
+        if not first.startswith("var(") and ":" not in first and len(first) < 60:
             fams[first] += 1
     out["font_families"] = fams.most_common(10)
     gf = set()
