@@ -93,6 +93,7 @@ def summarize(url, cat, t):
     cols = [c for c, _ in t["colors"]]
     sat = [c for c in cols if hls(c)[2] > .35 and .2 < hls(c)[1] < .8]
     bg = b.get("background-color") or "#ffffff"
+    bg_known = bool(b.get("background-color"))
     txt = b.get("color") or max([c for c, _ in t["text_colors"]] or ["#111111"], key=lambda c: contrast(c, bg))
     score, purple = ai_tells(t)
     return {
@@ -105,7 +106,7 @@ def summarize(url, cat, t):
         "shadows": sum(n for _, n in t["box_shadows"]),
         "spacing_base": 8 if spaces and sum(1 for s in spaces if s % 8 == 0) / len(spaces) > .6 else 4 if spaces and sum(1 for s in spaces if s % 4 == 0) / len(spaces) > .7 else None,
         "accent": sat[0] if sat else None, "accent_hue": round(hls(sat[0])[0] * 360) if sat else None,
-        "bg": bg, "text": txt, "base_known": bool(b.get("color")), "dark": luminance(bg) < .2, "text_contrast": round(contrast(txt, bg), 2),
+        "bg": bg, "text": txt, "base_known": bool(b.get("color")), "bg_known": bg_known, "dark": luminance(bg) < .2, "text_contrast": round(contrast(txt, bg), 2),
         "gradients": t["gradients"], "blur": t["backdrop_blur"], "grid": t["uses_grid"], "flex": t["uses_flex"],
         "breakpoints": t["breakpoints"], "n_colors": t.get("n_unique_colors", len(cols)),
     }
@@ -163,13 +164,13 @@ def aggregate(rows, out):
          "Use these as evidence of what professional sites actually do. They are tendencies, not rules: the chosen direction still decides.", "",
          "## Typography",
          f"- Base body size: {dist([r['base_size'] for r in pro], '{:.0f}px')}",
-         f"- Type scale ratio between steps: {dist([r['scale_ratio'] for r in pro], '{:.2f}')}",
+         f"- Ratio between neighbouring font sizes: {dist([r['scale_ratio'] for r in pro], '{:.2f}')} (all sizes in CSS, so finer than a heading scale)",
          f"- Body line height (body rule, else ≥1.3 values): {dist([r['line_height'] for r in pro], '{:.2f}')}",
          f"- Number of distinct font sizes: {dist([len(r['sizes']) for r in pro])}",
          "- Most used families: " + ", ".join(f"{f} ({c})" for f, c in fonts.most_common(15)),
          "- Common pairings: " + ", ".join(f"{p} ({c})" for p, c in pairs.most_common(10)), "",
          "## Color",
-         f"- Dark-background sites: {pct(sum(r['dark'] for r in pro), n)}",
+         (lambda k: f"- Dark-background sites (body background set in CSS): {pct(sum(r['dark'] for r in k), len(k))} of {len(k)}")([r for r in pro if r.get('bg_known')]),
          f"- Body text contrast (sites with body colors set in CSS): {dist([r['text_contrast'] for r in pro if r.get('base_known')], '{:.1f}:1')}",
          f"- Distinct colors in CSS: {dist([r['n_colors'] for r in pro])}",
          "- Accent hue families: " + ", ".join(f"{h} {pct(c, sum(hues.values()))}" for h, c in hues.most_common()),
@@ -190,7 +191,7 @@ def aggregate(rows, out):
                 return fmt.format(st.median(v)) if v else "—"
             tf = ", ".join(f for f, _ in Counter(f for r in rs for f in r["fonts"][:1]).most_common(3))
             L.append(f"| {c} | {len(rs)} | {med('scale_ratio', '{:.2f}')} | {med('line_height', '{:.2f}')} | "
-                     f"{med('radius_median', '{:.0f}px')} | {pct(sum(r['dark'] for r in rs), len(rs))} | {tf} |")
+                     f"{med('radius_median', '{:.0f}px')} | {pct(sum(r['dark'] for r in rs if r.get('bg_known')), sum(1 for r in rs if r.get('bg_known')))} | {tf} |")
         L.append("")
     L += ["## How the skill uses this",
           "- Step 3 (design system): start from the category's median scale ratio, line height and radius, then push in the chosen direction.",

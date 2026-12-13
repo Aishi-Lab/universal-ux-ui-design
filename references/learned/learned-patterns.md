@@ -5,14 +5,14 @@ Use these as evidence of what professional sites actually do. They are tendencie
 
 ## Typography
 - Base body size: median 16px (middle half 14px–16px, n=119)
-- Type scale ratio between steps: median 1.14 (middle half 1.10–1.17, n=116)
+- Ratio between neighbouring font sizes: median 1.14 (middle half 1.10–1.17, n=116) (all sizes in CSS, so finer than a heading scale)
 - Body line height (body rule, else ≥1.3 values): median 1.50 (middle half 1.36–1.50, n=108)
 - Number of distinct font sizes: median 8 (middle half 3–10, n=142)
-- Most used families: Inter (13), Geist Mono (3), Noto Sans JP (3), Helvetica Neue (3), Noto Sans (3), JetBrains Mono (3), GT America (2), Roboto (2), Martian Mono (2), IBM Plex Mono (2), swiper-icons (2), Georgia (2), Charlie Text (2), Charlie Display (2), Montserrat (2)
-- Common pairings: Super Sans VF + Super Serif VF (1), Inter Variable + Berkeley Mono (1), Maison Neue Book + Maison Neue (1), Roboto Mono + balto (1), STK Bureau Sans + FT Kunst Grotesk (1), Dyson Futura Regular + Futura Thai (1), Labil + Bradford (1), ABCOracle-797018b588059137 + ABCOtto-478c268553af3f8b (1), Phonic + Capsule Sans Text (1), Geist Mono + GeistSans (1)
+- Most used families: Inter (13), Noto Sans (3), JetBrains Mono (3), Noto Sans JP (3), Geist Mono (3), Helvetica Neue (3), Charlie Display (2), Charlie Text (2), IBM Plex Mono (2), GT America (2), Martian Mono (2), Space Mono (2), Georgia (2), Roboto (2), swiper-icons (2)
+- Common pairings: Outfit + Noto Sans (1), Maison Neue Book + Maison Neue (1), Fira Sans + Alfa Slab One (1), JetBrains Mono + Merriweather (1), BeoSupreme + BeoLogue (1), EB Garamond + Fira Mono (1), ITCNewBaskervilleRoman + NeueHelvetica55Roman (1), Apercu + Apercu Mono (1), domaine + aBCFavorit (1), gtStandardMono + ibmPlexMono (1)
 
 ## Color
-- Dark-background sites: 4%
+- Dark-background sites (body background set in CSS): 12% of 41
 - Body text contrast (sites with body colors set in CSS): median 17.1:1 (middle half 12.6:1–21.0:1, n=34)
 - Distinct colors in CSS: median 92 (middle half 36–179, n=142)
 - Accent hue families: blue 44%, red 13%, orange 12%, green 12%, purple 7%, yellow 6%, teal/cyan 6%, magenta/pink 1%
@@ -31,19 +31,19 @@ Use these as evidence of what professional sites actually do. They are tendencie
 
 | Category | Sites | Scale ratio | Line height | Radius | Dark | Top fonts |
 |---|---|---|---|---|---|---|
-| saas | 49 | 1.13 | 1.50 | 7px | 4% | Inter, Super Sans VF, Inter Variable |
-| devtool | 18 | 1.11 | 1.50 | 6px | 0% | Geist Mono, Inter, gtStandardMono |
-| ecommerce | 17 | 1.15 | 1.50 | 6px | 0% | Maison Neue Book, Dyson Futura Regular, Noto IKEA |
-| portfolio | 12 | 1.15 | 1.45 | 8px | 17% | ABCOracle-797018b588059137, europa, Monument-Grotesk |
-| fintech | 12 | 1.15 | 1.50 | 6px | 8% | Phonic, GT America, AdyenMono |
-| food | 8 | 1.14 | 1.50 | 7px | 0% | ABC Diatype Regular, GT Flexa, Canva Sans |
-| editorial | 7 | 1.11 | 1.15 | 11px | 0% | Roboto Mono, Labil, polySans |
-| community | 4 | 1.11 | 1.30 | 22px | 0% | Abcgintodiscord, Cahuenga |
-| thai | 4 | 1.12 | 1.36 | 4px | 0% | centralSangBleuFont, Montserrat, sukhumvittadmai_bol |
-| education | 4 | 1.18 | 1.50 | 14px | 0% | Source Sans Pro, KaTeX_Main, Inter |
-| dashboard | 3 | 1.10 | 1.50 | 6px | 0% | Inter, JetBrains Mono |
+| saas | 49 | 1.13 | 1.50 | 7px | 18% | Inter, domaine, Super Sans VF |
+| devtool | 18 | 1.11 | 1.50 | 6px | 0% | Geist Mono, Inter, Fira Sans |
+| ecommerce | 17 | 1.15 | 1.50 | 6px | 0% | Outfit, Maison Neue Book, BeoSupreme |
+| portfolio | 12 | 1.15 | 1.45 | 8px | 25% | ABCOracle-797018b588059137, Monument-Grotesk, GT America |
+| fintech | 12 | 1.15 | 1.50 | 6px | 25% | IBM Plex Mono, Klarna Text, MonzoSansText |
+| food | 8 | 1.14 | 1.50 | 7px | 0% | oke-widget-icons!important, Grenette, GT Flexa |
+| editorial | 7 | 1.11 | 1.15 | 11px | 0% | Plantin, BBC Reith Serif, Kinfolk-Sans |
+| education | 4 | 1.18 | 1.50 | 14px | — | Source Sans Pro, KaTeX_Main, Inter |
+| community | 4 | 1.11 | 1.30 | 22px | 0% | Cahuenga, Abcgintodiscord |
+| thai | 4 | 1.12 | 1.36 | 4px | 0% | USBankCircular, Montserrat, centralSangBleuFont |
+| dashboard | 3 | 1.10 | 1.50 | 6px | — | JetBrains Mono, Inter |
+| luxury | 2 | 1.15 | 1.23 | 4px | 0% | Helvetica Now Micro, WhitneySSm |
 | wellness | 2 | 1.16 | 1.50 | 20px | 0% | Headspace Apercu, CircularXX |
-| luxury | 2 | 1.15 | 1.23 | 4px | 0% | WhitneySSm, Helvetica Now Micro |
 
 ## How the skill uses this
 - Step 3 (design system): start from the category's median scale ratio, line height and radius, then push in the chosen direction.

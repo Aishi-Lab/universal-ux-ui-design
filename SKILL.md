@@ -69,6 +69,8 @@ Pick from or combine the families in `references/styles.md`. Write a 2 to 3 sent
 
 ## 3. Build the design system first
 
+Evidence from 144 professional sites (`references/learned/learned-patterns.md`): body text 16 px, Latin body line-height about 1.5, corner radius mostly 4–8 px, body text contrast very high (median about 17:1), blue is the most common accent and purple is uncommon, CSS grid is standard, breakpoints 640/768/1024/1280. Treat a choice far outside these as deliberate and justify it.
+
 If `references/learned/learned-patterns.md` exists, read it first and start from the medians for this product category (scale ratio, line height, radius, spacing), then push toward the chosen direction. If it doesn't exist and the person wants evidence-based choices, offer to run `python3 scripts/learn_from_sites.py references/pro-sites.txt -o references/learned -j 8` (needs internet; about 1–3 s per site).
 
 

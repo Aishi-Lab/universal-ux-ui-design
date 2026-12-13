@@ -52,7 +52,7 @@ For editorial or bold directions use a 1.333 or 1.5 scale instead.
 ## Line height and spacing
 
 - Thai body (Kanit): line-height 1.7–1.8. Thai has stacked vowels and tone marks above and below; tighter clips them.
-- English body (Montserrat): 1.55–1.65.
+- English body (Montserrat): 1.5–1.65 (1.5 is the median across 144 professional sites).
 - Headlines: Kanit 1.2–1.3 (never below 1.15 for Thai: marks collide), Montserrat 1.05–1.15.
 - Letter-spacing: Montserrat headlines −0.01 to −0.02em; Kanit headlines 0 (negative spacing hurts Thai). Do not letter-space Thai body.
 - Line length: 60–75 characters for English, about 45–60 Thai characters per line (Thai has no spaces between words, so long lines tire faster).

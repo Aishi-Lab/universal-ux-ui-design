@@ -7,18 +7,6 @@
    13
   ],
   [
-   "Geist Mono",
-   3
-  ],
-  [
-   "Noto Sans JP",
-   3
-  ],
-  [
-   "Helvetica Neue",
-   3
-  ],
-  [
    "Noto Sans",
    3
   ],
@@ -27,27 +15,19 @@
    3
   ],
   [
-   "GT America",
-   2
+   "Noto Sans JP",
+   3
   ],
   [
-   "Roboto",
-   2
+   "Geist Mono",
+   3
   ],
   [
-   "Martian Mono",
-   2
+   "Helvetica Neue",
+   3
   ],
   [
-   "IBM Plex Mono",
-   2
-  ],
-  [
-   "swiper-icons",
-   2
-  ],
-  [
-   "Georgia",
+   "Charlie Display",
    2
   ],
   [
@@ -55,11 +35,15 @@
    2
   ],
   [
-   "Charlie Display",
+   "IBM Plex Mono",
    2
   ],
   [
-   "Montserrat",
+   "GT America",
+   2
+  ],
+  [
+   "Martian Mono",
    2
   ],
   [
@@ -67,19 +51,23 @@
    2
   ],
   [
-   "Super Sans VF",
-   1
+   "Georgia",
+   2
   ],
   [
-   "Super Serif VF",
-   1
+   "Roboto",
+   2
   ],
   [
-   "Inter Variable",
-   1
+   "swiper-icons",
+   2
   ],
   [
-   "Berkeley Mono",
+   "Montserrat",
+   2
+  ],
+  [
+   "Outfit",
    1
   ],
   [
@@ -91,45 +79,53 @@
    1
   ],
   [
-   "Roboto Mono",
+   "Fira Sans",
    1
   ],
   [
-   "balto",
+   "Alfa Slab One",
    1
   ],
   [
-   "STK Bureau Sans",
+   "Merriweather",
    1
   ],
   [
-   "FT Kunst Grotesk",
+   "BeoSupreme",
    1
   ],
   [
-   "Dyson Futura Regular",
+   "BeoLogue",
    1
   ],
   [
-   "Futura Thai",
+   "EB Garamond",
    1
   ],
   [
-   "Labil",
+   "Fira Mono",
    1
   ],
   [
-   "Bradford",
+   "ITCNewBaskervilleRoman",
+   1
+  ],
+  [
+   "NeueHelvetica55Roman",
+   1
+  ],
+  [
+   "Apercu",
+   1
+  ],
+  [
+   "Apercu Mono",
    1
   ]
  ],
  "pairs": [
   [
-   "Super Sans VF + Super Serif VF",
-   1
-  ],
-  [
-   "Inter Variable + Berkeley Mono",
+   "Outfit + Noto Sans",
    1
   ],
   [
@@ -137,39 +133,31 @@
    1
   ],
   [
-   "Roboto Mono + balto",
+   "Fira Sans + Alfa Slab One",
    1
   ],
   [
-   "STK Bureau Sans + FT Kunst Grotesk",
+   "JetBrains Mono + Merriweather",
    1
   ],
   [
-   "Dyson Futura Regular + Futura Thai",
+   "BeoSupreme + BeoLogue",
    1
   ],
   [
-   "Labil + Bradford",
+   "EB Garamond + Fira Mono",
    1
   ],
   [
-   "ABCOracle-797018b588059137 + ABCOtto-478c268553af3f8b",
+   "ITCNewBaskervilleRoman + NeueHelvetica55Roman",
    1
   ],
   [
-   "Phonic + Capsule Sans Text",
+   "Apercu + Apercu Mono",
    1
   ],
   [
-   "Geist Mono + GeistSans",
-   1
-  ],
-  [
-   "Vanilla Sans + Noto Sans JP",
-   1
-  ],
-  [
-   "europa + Helvetica Neue",
+   "domaine + aBCFavorit",
    1
   ],
   [
@@ -177,31 +165,43 @@
    1
   ],
   [
-   "ABC Diatype Regular + ABC Marfa Regular",
+   "Super Sans VF + Super Serif VF",
    1
   ],
   [
-   "GT Flexa + GT Flexa Mono",
+   "Garnett Regular + Garnett Medium",
    1
   ],
   [
-   "GT America + GT America Light",
+   "Clarkson + Noto Sans JP",
    1
   ],
   [
-   "SharpGrotesk + AtlasGrotesk",
+   "Helvetica Now Micro + Helvetica Monospaced Pro",
    1
   ],
   [
-   "Canva Sans + Noto Sans",
+   "Geist Mono Variable + Geist Variable",
    1
   ],
   [
-   "AdyenMono + AdyenTPJ",
+   "oke-widget-icons!important + GT Alpina Typewriter",
    1
   ],
   [
-   "Headspace Apercu + Apercu Pro Mono",
+   "ABCOracle-797018b588059137 + ABCOtto-478c268553af3f8b",
+   1
+  ],
+  [
+   "Charlie Display + Charlie Text",
+   1
+  ],
+  [
+   "Grenette + SweetSansText",
+   1
+  ],
+  [
+   "IBM Plex Mono + tiemposHeadline",
    1
   ]
  ],
