@@ -1,185 +1,211 @@
+<p align="center">
+  <a href="README.md"><img alt="English" src="https://img.shields.io/badge/English-1F6F5C?style=for-the-badge"></a>
+  <a href="README.ja.md"><img alt="日本語" src="https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E-555555?style=for-the-badge"></a>
+  <a href="README.th.md"><img alt="ภาษาไทย" src="https://img.shields.io/badge/%E0%B8%A0%E0%B8%B2%E0%B8%A9%E0%B8%B2%E0%B9%84%E0%B8%97%E0%B8%A2-555555?style=for-the-badge"></a>
+</p>
+
 # Universal UX/UI Design
 
-**Skill สำหรับ Claude ที่ช่วยออกแบบ, redesign และตรวจงาน UI/UX ให้ออกมาดูตั้งใจ มีเอกลักษณ์ และเหมือนนักออกแบบทำ ไม่ใช่หน้าตาแบบ AI ทั่วไป**
+**An agent skill for designing, redesigning and auditing UI/UX and frontend so it looks intentional and human-made, not like generic AI output.**
 
-ใช้ฟอนต์ **Kanit** (ภาษาไทย / หัวเรื่อง) และ **Montserrat** (ภาษาอังกฤษ / ตัวเลข / UI) เป็นค่าเริ่มต้น
+It works in Claude (app and Claude Code), OpenAI Codex, Google Antigravity (`agy`), Gemini CLI, Cursor, and any agent that reads `SKILL.md` or `AGENTS.md`. Default fonts are **Kanit** (Thai, headings) and **Montserrat** (Latin, UI, numbers).
 
-> English summary: a Claude skill for designing, redesigning and auditing UI/UX so it looks intentional and human-made. It ships a 9-step workflow, design references, a micro-interaction system (CSS/JS/React), multi-agent install (Claude, Codex, Antigravity, Gemini CLI, Cursor, and AGENTS.md tools), and 11 Python tools: learning patterns from 1,000+ professional sites, design extraction from a URL, moodboards, palette remixing, token generation (CSS / Tailwind / WordPress), WCAG contrast checks, an AI-look scanner, before/after reports, and visual QA with axe-core.
+![tests](https://img.shields.io/badge/tests-181%20passing-1F6F5C) ![agents](https://img.shields.io/badge/agents-Claude%20%C2%B7%20Codex%20%C2%B7%20Antigravity%20%C2%B7%20Gemini%20%C2%B7%20Cursor-555555)
 
 ---
 
-## ทำอะไรได้บ้าง
+## What it does
 
-- **ออกแบบใหม่**: วิเคราะห์โปรดักต์ → คิด 5 ทิศทางแล้วตัดแบบที่เดาได้ทิ้ง → วาง design system → ออกแบบคอมโพเนนต์และเลย์เอาต์
-- **Redesign**: ดึงดีไซน์จากเว็บเดิม → ตรวจหาจุดที่ดูเป็น AI → ออกแบบใหม่ → เทียบคะแนนก่อน/หลัง
-- **ใช้เว็บที่ชอบเป็นแรงบันดาลใจ**: ใส่ลิงก์ → ได้ moodboard → แปลงเป็นชุดสีของตัวเอง (ไม่ลอก)
-- **เรียนรู้จากเว็บมืออาชีพ**: เรียนรู้มาแล้วจาก **144 เว็บ** (ผลอยู่ใน `references/learned/`) และขยายได้ถึง 1,000+ เว็บ แล้วสรุปเป็นค่ากลางจริง (สเกลตัวอักษร ระยะบรรทัด มุมโค้ง สี) แยกตามประเภท ใช้เป็นจุดเริ่มต้นของ design system
-- **Micro-interaction ละเอียด**: ระบบ motion ครบชุด มี token, catalog 50 แบบพร้อมสเปกเวลาและ easing, ไลบรารี CSS/JS พร้อมใช้, preset และตัวอย่างสำหรับ React + Motion, ไอคอนเคลื่อนไหว, prompt สำหรับงาน motion และ linter ตรวจ animation
-- **ตรวจงาน**: ให้คะแนน AI-look 0–100, ตรวจ contrast, ถ่ายจอ 4 ขนาด, ตรวจตัวอักษรไทยโดนตัด, สแกน WCAG
+- **New designs**: understand the product → sketch 5 directions and drop the predictable ones → build a design system → design components and layouts.
+- **Redesigns**: extract the current site's design → score how "AI-looking" it is → redesign → compare before/after scores.
+- **Learn from sites you like**: paste links → get a moodboard → turn it into your own palette (no copying).
+- **Learn from professional sites**: patterns already learned from **144 professional websites** (`references/learned/`), extendable to 1,000+. Real medians for type scale, line height, radius and colour by category.
+- **Detailed micro-interactions**: a full motion system with tokens, a catalog of 50 interactions with exact timing and easing, a ready CSS/JS library, React + Motion presets and recipes, animated icons, motion prompts, and a motion linter.
+- **Audits**: AI-look score 0–100, WCAG contrast, screenshots at 4 widths, clipped Thai text detection, axe-core accessibility scan.
 
-## ติดตั้ง
+## Install
 
-skill นี้ใช้รูปแบบมาตรฐาน Agent Skills (`SKILL.md`) จึงใช้ได้กับหลาย agent
+The skill uses the open Agent Skills format (`SKILL.md`), so one folder serves every agent.
 
-**ติดตั้งให้ทุก agent ในเครื่องทีเดียว (แนะนำ)**
+**Install for every agent on your machine (recommended)**
 ```bash
 git clone https://github.com/Aishi-Lab/universal-ux-ui-design ~/.universal-ux-ui-design
 ~/.universal-ux-ui-design/install.sh
 ```
 Windows: `powershell -ExecutionPolicy Bypass -File install.ps1`
 
-สคริปต์จะตรวจว่าเครื่องมี agent ตัวไหนบ้าง แล้วลิงก์ skill ไปให้ทุกตัว ทุก agent ใช้สำเนาเดียวกัน อัปเดตครั้งเดียวด้วย `git -C ~/.universal-ux-ui-design pull`
+The installer detects which agents you have and links the skill into each one. All agents share one copy, so `git -C ~/.universal-ux-ui-design pull` updates them all.
 
-เพิ่มเข้าโปรเจกต์ (สำหรับทีม หรือ agent ที่ไม่รองรับ skill):
+**Add to a project** (for a team, or for agents without skill support):
 ```bash
 ~/.universal-ux-ui-design/install.sh --project ./my-app
 ```
-จะใส่ skill ไว้ใน `.agents/skills/` และ `.claude/skills/` แล้วเพิ่มกฎใน `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `.cursor/rules/`, `.github/copilot-instructions.md`, `.windsurf/rules/`
+This puts the skill in `.agents/skills/` and `.claude/skills/` and adds rules to `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `.cursor/rules/`, `.github/copilot-instructions.md` and `.windsurf/rules/`. Other options: `--copy` (copy instead of link), `--uninstall`.
 
-| Agent | ที่ติดตั้ง (global) | เรียกใช้ |
+| Agent | Global location | How to invoke |
 |---|---|---|
-| Claude Code | `~/.claude/skills/` | อัตโนมัติ หรือ `/universal-ux-ui-design` |
-| แอป Claude | อัปโหลด .zip ที่ Customize → Skills | อัตโนมัติ |
-| OpenAI Codex (CLI / IDE / app) | `~/.codex/skills/`, `~/.agents/skills/` | อัตโนมัติ หรือ `$universal-ux-ui-design` |
-| Google Antigravity / `agy` (App, IDE, CLI) | `~/.gemini/config/skills/` | อัตโนมัติ หรือ `/universal-ux-ui-design` |
-| Gemini CLI | `~/.gemini/skills/` | อัตโนมัติ |
-| Cursor | `~/.cursor/skills/` + `.cursor/rules/` | อัตโนมัติ |
-| GitHub Copilot, Windsurf, Zed, Jules และ agent อื่นที่อ่าน `AGENTS.md` | ใช้ `--project` | อ่านจากไฟล์กฎ |
+| Claude Code | `~/.claude/skills/` | automatic, or `/universal-ux-ui-design` |
+| Claude app | upload a .zip in Customize → Skills | automatic |
+| OpenAI Codex (CLI / IDE / app) | `~/.codex/skills/`, `~/.agents/skills/` | automatic, or `$universal-ux-ui-design` |
+| Google Antigravity / `agy` (App, IDE, CLI) | `~/.gemini/config/skills/` | automatic, or `/universal-ux-ui-design` |
+| Gemini CLI | `~/.gemini/skills/` | automatic |
+| Cursor | `~/.cursor/skills/` + `.cursor/rules/` | automatic |
+| GitHub Copilot, Windsurf, Zed, Jules and other `AGENTS.md` readers | use `--project` | read from the rule files |
 
-หรือใช้ `npx skills add Aishi-Lab/universal-ux-ui-design -g` (ต้องใส่ `-g` เพื่อติดตั้งแบบ global)
+Or: `npx skills add Aishi-Lab/universal-ux-ui-design -g` (the `-g` makes it global; without it the skill lands in a temporary session folder).
 
-**สำหรับสคริปต์**
+**For the scripts**
 ```bash
-# จำเป็น: Python 3 (ใช้ standard library)
-# ถ่ายจอ / moodboard / visual QA:
+# required: Python 3 (standard library only)
+# screenshots / moodboard / visual QA:
 pip install playwright && playwright install chromium
-# สแกน accessibility (ไม่บังคับ ถ้าไม่มีจะโหลดจาก CDN):
+# accessibility scan (optional; loaded from a CDN otherwise):
 npm i -g axe-core
 ```
 
-## วิธีใช้กับ Claude
+## Using it
 
-พิมพ์ได้เลย เช่น
+Just ask your agent, for example:
 
-- `ใช้ Universal UX/UI Design ออกแบบหน้า landing ร้านกาแฟ`
-- `redesign เว็บนี้ให้ไม่ดูเป็น AI https://example.com`
-- `เพิ่ม micro-interaction ให้ปุ่มและฟอร์มในหน้านี้`
-- `ทำ toast กับ bottom sheet แบบลากปิดได้ด้วย Motion`
-- `ทำ moodboard จาก 3 เว็บนี้ แล้วทำชุดสีของเราเอง`
-- `ตรวจหน้านี้หน่อยว่ามีปัญหา UX หรือ accessibility อะไรบ้าง`
+- `Use Universal UX/UI Design to design a landing page for a coffee shop`
+- `Redesign this site so it doesn't look AI-made: https://example.com`
+- `Add micro-interactions to the buttons and forms on this page`
+- `Build a toast and a drag-to-dismiss bottom sheet with Motion`
+- `Make a moodboard from these 3 sites, then a palette of our own`
+- `Audit this page for UX and accessibility problems`
 
-## เครื่องมือ (scripts/)
+## Tools (`scripts/`)
 
-| สคริปต์ | ทำอะไร |
+| Script | What it does |
 |---|---|
-| `extract_design.py` | ใส่ลิงก์ → ดึงสี ฟอนต์ ขนาด มุมโค้ง เงา ระยะห่าง breakpoint CSS variables และโครงหน้า ออกมาเป็น DESIGN.md / JSON พร้อมภาพหน้าจอ |
-| `moodboard.py` | ใส่หลายลิงก์ → หน้า moodboard เทียบชุดสี ฟอนต์ และภาพหน้าจอเดสก์ท็อป/มือถือ |
-| `remix_design.py` | แปลงดีไซน์ต้นแบบเป็นชุดสีของเราเอง: หมุนสีหลัก, เลี่ยงโทนม่วงแบบ AI, ปรับโทนสีกลาง, ใช้ Kanit/Montserrat |
-| `make_tokens.py` | เลือกประเภทโปรดักต์ (12) + สไตล์ (9) → `tokens.css`, `tailwind.config.js`, `theme.json` (WordPress), `tokens.json` |
-| `contrast_matrix.py` | ตรวจ contrast ทุกคู่สีตาม WCAG และเสนอสีที่แก้แล้วผ่าน ออกเป็นตาราง HTML ได้ |
-| `anti_slop_check.py` | สแกน HTML/CSS/JSX หาลักษณะแบบ AI (ไล่สีม่วง, Inter, glassmorphism, อีโมจิ, คำโฆษณาเกินจริงทั้งไทยและอังกฤษ ฯลฯ) ให้คะแนน 0–100 |
-| `compare_designs.py` | รายงานเทียบก่อน/หลัง redesign: แก้อะไรแล้ว อะไรยังเหลือ อะไรเพิ่มมาใหม่ |
-| `visual_qa.py` | ถ่ายจอ 360/768/1280/1920 ตรวจเนื้อหาล้นจอ ตัวอักษรไทยโดนตัด ระยะบรรทัดไทยแน่นเกิน ปุ่มเล็กเกิน รูปไม่มี alt ช่องกรอกไม่มี label + สแกน axe-core |
-| `learn_from_sites.py` | วิเคราะห์เว็บมืออาชีพจำนวนมาก (มีรายชื่อเริ่มต้น 179 เว็บใน `references/pro-sites.txt` เพิ่มเองได้ถึง 1,000+) แล้วสรุปเป็น `learned-patterns.md` คัดเว็บที่ดูเป็น AI ออก ทำต่อจากเดิมได้ถ้าหยุดกลางคัน |
-| `motion_lint.py` | ตรวจ animation ใน CSS/JSX/TSX/Vue/Svelte: `transition: all`, `scale(0)`, ease-in ตอนเข้า, นานเกิน 300ms, animate ค่า layout, ไม่มี reduced motion, hover ที่ไม่ได้กันไว้สำหรับจอสัมผัส, loop ไม่รู้จบ (คืนค่า exit 1 เมื่อพบ error เหมาะกับ CI) |
-| `design_data.py` | ข้อมูลชุดสี สไตล์ และฟังก์ชันคำนวณสีที่สคริปต์อื่นใช้ร่วมกัน |
+| `extract_design.py` | URL → colours, fonts, sizes, radii, shadows, spacing, breakpoints, CSS variables and page structure, written to DESIGN.md / JSON, with screenshots |
+| `moodboard.py` | several URLs → a moodboard page comparing palettes, fonts and desktop/mobile screenshots |
+| `remix_design.py` | turns a reference into your own palette: shifts the accent hue, avoids AI purple, re-tints neutrals, switches to Kanit/Montserrat |
+| `make_tokens.py` | product type (12) + style (9) → `tokens.css`, `tailwind.config.js`, WordPress `theme.json`, `tokens.json` |
+| `contrast_matrix.py` | WCAG contrast for every colour pair, with suggested fixes; HTML matrix |
+| `anti_slop_check.py` | scans HTML/CSS/JSX for AI-look patterns (purple gradients, Inter, glassmorphism, emoji icons, hype copy in English and Thai, …), scores 0–100 |
+| `compare_designs.py` | before/after report: fixed, still present, newly introduced |
+| `visual_qa.py` | screenshots at 360/768/1280/1920; overflow, clipped Thai text, tight Thai line height, small tap targets, missing alt/labels, plus an axe-core scan |
+| `learn_from_sites.py` | learns from many professional sites (179-site seed list in `references/pro-sites.txt`, extendable to 1,000+), skips AI-looking sites, resumes if interrupted |
+| `motion_lint.py` | lints CSS/JSX/TSX/Vue/Svelte motion: `transition: all`, `scale(0)`, ease-in entrances, durations over 300 ms, layout-property animation, missing reduced motion, ungated hover, endless loops; exits 1 on errors for CI |
+| `design_data.py` | shared palettes, styles and colour maths used by the other scripts |
 
-### ตัวอย่างการใช้งานต่อกัน
+### Chaining them
 
 ```bash
 cd scripts
 
-# 1) ดูเว็บที่ชอบ
+# 1) look at sites you like
 python3 moodboard.py https://site-a.com https://site-b.com -o moodboard
 
-# 2) แปลงเป็นชุดสีของเรา แล้วสร้าง tokens
+# 2) make it your own, then generate tokens
 python3 remix_design.py moodboard/01.json -o remix.json
 python3 make_tokens.py --from-json remix.json -o tokens
 python3 contrast_matrix.py --tokens tokens/tokens.json --html contrast.html
 
-# หรือเริ่มจากประเภทโปรดักต์ + สไตล์
+# or start from a product type + style
 python3 make_tokens.py --list
-python3 make_tokens.py --product thai --style cultural -o tokens
+python3 make_tokens.py --product saas --style swiss -o tokens
 
-# เรียนรู้จากเว็บมืออาชีพ (ต้องต่อเน็ต ประมาณ 1–3 วินาทีต่อเว็บ)
+# learn from professional sites (needs internet, ~1–3 s per site)
 python3 learn_from_sites.py ../references/pro-sites.txt -o ../references/learned -j 8
 
-# Micro-interaction: เปิด assets/motion/demo.html ในเบราว์เซอร์เพื่อดูทุกแบบ
+# micro-interactions: open assets/motion/demo.html to try every one
 python3 motion_lint.py ../my-site/src
 
-# 3) ตรวจงาน
+# 3) audit
 python3 anti_slop_check.py ../my-site/
 python3 visual_qa.py https://my-site.com -o qa
 python3 compare_designs.py old-site/ new-site/ --md compare.md
 ```
 
-## เอกสารอ้างอิง (references/)
+## Micro-interactions (`assets/motion/`)
 
-| ไฟล์ | เนื้อหา |
+| File | Use |
 |---|---|
-| `typography.md` | บทบาทของ Kanit + Montserrat, สเกลขนาด, ระยะบรรทัดภาษาไทย, CSS พร้อมใช้ |
-| `palettes.md` | ชุดสี 12 แบบตามประเภทโปรดักต์, dark mode, สีที่ควรเลี่ยง |
-| `styles.md` | 9 สไตล์ (Swiss, Editorial, Brutalist, Organic, Retro-tech, Luxury, Playful, Industrial, Thai cultural) พร้อมค่า token |
-| `ui-components.md` | สเปกคอมโพเนนต์ (ปุ่ม ฟอร์ม เมนู การ์ด ตาราง modal ฯลฯ) และเลย์เอาต์ 9 ประเภทหน้า |
-| `ux-checklist.md` | เช็กลิสต์ UX และ WCAG 2.2 AA |
-| `micro-interactions.md` | ระบบ motion: ด่านคัดกรอง, token (easing, เวลา, spring), catalog 50 แบบพร้อมสเปก, accessibility, performance, เช็กลิสต์ |
-| `animated-icons.md` | กฎและคำศัพท์การเคลื่อนไหวของไอคอน (แนวทาง Its Hover) |
-| `motion-prompts.md` | template prompt สำหรับ micro-interaction และวิดีโอ motion graphics |
-| `pro-sites.txt` | รายชื่อเว็บมืออาชีพสำหรับให้ skill เรียนรู้ แยก 13 หมวด (`URL | หมวด`) |
-| `learned/` | ผลการเรียนรู้ (สร้างหลังรัน `learn_from_sites.py`) |
+| `motion.css` | tokens (easing, duration, distance) + ready classes: button press, loading button, focus, link underline, inputs, checkbox, switch, radio, tabs, tooltip, dropdown, modal, sheet, toast, stagger, card, accordion, like, skeleton, spinner, progress, scroll reveal, View Transitions; all with a reduced-motion mode |
+| `motion.js` | zero-dependency helpers: `MI.tabs`, `MI.toast`, `MI.reveal`, `MI.flip`, `MI.countUp`, `MI.copy`, `MI.shake`, `MI.busy`, `MI.navigate` |
+| `react/presets.ts` | easing, durations, springs and variants for `motion/react` |
+| `react/AnimatedIcon.tsx` | animated icon template (bell, arrow, check) |
+| `react/examples.tsx` | button, `layoutId` tabs, dropdown, modal, drag-to-dismiss bottom sheet, toast stack, reorderable list |
+| `demo.html` | a clickable page showing every interaction |
 
-## Micro-interaction (assets/motion/)
+The rules behind them are in `references/micro-interactions.md`: a frequency gate (high-frequency and keyboard actions get no animation), a named purpose, the cheapest tool, tokens, accessibility and a review checklist.
 
-| ไฟล์ | ใช้ทำอะไร |
+## References (`references/`)
+
+| File | Contents |
 |---|---|
-| `motion.css` | token (easing, เวลา, ระยะ) + คลาสพร้อมใช้: ปุ่มกด, ปุ่มโหลด, focus, ลิงก์, ช่องกรอก, checkbox, switch, radio, แท็บ, tooltip, dropdown, modal, sheet, toast, stagger, การ์ด, accordion, ถูกใจ, skeleton, spinner, progress, scroll reveal, View Transitions พร้อมโหมด reduced motion |
-| `motion.js` | ตัวช่วยไม่ต้องติดตั้งอะไร: `MI.tabs`, `MI.toast`, `MI.reveal`, `MI.flip`, `MI.countUp`, `MI.copy`, `MI.shake`, `MI.busy`, `MI.navigate` |
-| `react/presets.ts` | easing, เวลา, spring และ variants สำหรับ `motion/react` |
-| `react/AnimatedIcon.tsx` | template ไอคอนเคลื่อนไหว (กระดิ่ง ลูกศร เครื่องหมายถูก) |
-| `react/examples.tsx` | ปุ่ม, แท็บแบบ `layoutId`, dropdown, modal, bottom sheet ลากปิดได้, toast, รายการที่สลับลำดับได้ |
-| `demo.html` | หน้าตัวอย่างที่กดลองได้ทุกแบบ |
+| `typography.md` | Kanit + Montserrat roles, type scale, Thai line height, ready CSS |
+| `palettes.md` | 12 palettes by product type, dark mode, colours to avoid |
+| `styles.md` | 9 directions (Swiss, Editorial, Brutalist, Organic, Retro-tech, Luxury, Playful, Industrial, Thai cultural) with tokens |
+| `ui-components.md` | component specs (buttons, forms, nav, cards, tables, modals, …) and 9 page layouts |
+| `ux-checklist.md` | UX and WCAG 2.2 AA checklist |
+| `micro-interactions.md` | the motion system: gate, tokens (easing, duration, springs), 50-item catalog with specs, accessibility, performance, checklist |
+| `animated-icons.md` | rules and motion vocabulary for icons (Its Hover approach) |
+| `motion-prompts.md` | prompt templates for one micro-interaction and for short motion-graphics videos |
+| `pro-sites.txt` | professional sites to learn from, in 13 categories (`URL | category`) |
+| `learned/` | learning results (written by `learn_from_sites.py`) |
 
-## โครงสร้าง
+## What 144 professional sites taught us
+
+- Body text 16 px; Latin body line height around 1.5
+- Corner radius mostly 4–8 px
+- Very high body-text contrast (median about 17:1)
+- Blue is the most common accent (44%); purple is uncommon
+- Common breakpoints: 640 / 768 / 1024 / 1280 px
+
+Full details by category: [`references/learned/learned-patterns.md`](references/learned/learned-patterns.md)
+
+## Testing
+
+Every component in the skill has an automated test. Run them all with:
+
+```bash
+bash tests/run_all.sh
+```
+
+| Suite | Checks | What it covers |
+|---|---|---|
+| `tests/test_scripts.sh` | 40 | every Python tool on fixtures, `install.sh` (global, project, `--copy`, uninstall in a sandbox home), integration files, `SKILL.md` frontmatter, every file the docs mention |
+| `tests/test_motion_components.py` | 89 | each CSS/JS micro-interaction driven in Chromium (state, computed style, timing), run twice: normal and reduced motion, plus a mobile overflow check |
+| `tests/test_react_components.py` | 52 | strict TypeScript check, esbuild bundle, then every React + Motion component rendered and driven in Chromium (including drag-to-dismiss), normal and reduced motion |
+
+The React suite installs its own dev dependencies into `tests/react/` on first run (Node 18+).
+
+## Layout
 
 ```
 universal-ux-ui-design/
-├── SKILL.md            # ขั้นตอนทำงานที่ agent ทำตาม
-├── assets/motion/      # ไลบรารี micro-interaction (CSS, JS, React)
-├── integrations/       # ไฟล์กฎสำหรับ AGENTS.md, GEMINI.md, Cursor, Windsurf, Copilot
-├── install.sh / install.ps1  # ติดตั้งให้ทุก agent
-├── references/         # คู่มืออ้างอิง 5 ไฟล์
-└── scripts/            # เครื่องมือ Python 11 ตัว
+├── SKILL.md                  # the workflow agents follow
+├── assets/motion/            # micro-interaction library (CSS, JS, React)
+├── integrations/             # rule files for AGENTS.md, GEMINI.md, Cursor, Windsurf, Copilot
+├── install.sh / install.ps1  # install for every agent
+├── references/               # design references
+├── scripts/                  # 11 Python tools
+└── tests/                    # automated tests for every component
 ```
 
-## สิ่งที่เรียนรู้จาก 144 เว็บมืออาชีพ
+## Principles
 
-- ตัวอักษรเนื้อหา 16 px, ระยะบรรทัดภาษาอังกฤษประมาณ 1.5
-- มุมโค้งส่วนใหญ่ 4–8 px
-- contrast ตัวอักษรเนื้อหาสูงมาก (ค่ากลางประมาณ 17:1)
-- สีหลักที่นิยมที่สุดคือน้ำเงิน (44%) สีม่วงพบน้อย
-- breakpoint ที่นิยม: 640 / 768 / 1024 / 1280 px
+- Learn from reference sites but **never copy** logos, brand names, images or text.
+- Every text colour pair must pass WCAG AA (4.5:1).
+- Thai must read well: line height 1.7–1.8, no letter-spacing, no justified text.
+- Motion needs a purpose; frequent and keyboard actions stay instant.
 
-รายละเอียดทั้งหมดและแยกตามหมวดอยู่ใน [`references/learned/learned-patterns.md`](references/learned/learned-patterns.md)
+## Notes
 
-## หลักการ
+- Sites that block bots or render everything with JavaScript may extract incompletely. Use `--screenshot`, or save the page as HTML and pass the file.
+- axe-core finds roughly a third of accessibility problems; still review by hand with `ux-checklist.md`.
 
-- เรียนรู้จากเว็บต้นแบบ แต่**ไม่ลอก**โลโก้ ชื่อแบรนด์ รูปภาพ หรือข้อความ
-- ทุกคู่สีข้อความต้องผ่าน WCAG AA (4.5:1)
-- ภาษาไทยต้องอ่านง่าย: ระยะบรรทัด 1.7–1.8, ห้ามบีบระยะตัวอักษร, ห้ามจัดชิดขอบสองด้าน
+## Credits
 
-## หมายเหตุ
-
-- เว็บที่บล็อกบอต หรือสร้างหน้าด้วย JavaScript ทั้งหมด อาจดึงข้อมูลได้ไม่ครบ ให้ใช้ `--screenshot` หรือเซฟหน้าเว็บเป็น HTML แล้วส่งไฟล์เข้าไปแทน
-- axe-core ตรวจได้ประมาณหนึ่งในสามของปัญหา accessibility ทั้งหมด ยังควรตรวจด้วยตาตาม `ux-checklist.md`
-
-## เครดิต
-
-ไม่ได้คัดลอกโค้ดหรือข้อความจากที่ไหนมาตรงๆ แต่เรียนรู้แนวคิดแล้วเขียนขึ้นใหม่จากแหล่งเหล่านี้:
+No code or text was copied directly; ideas were studied and rewritten from:
 - [anthropics/skills — frontend-design](https://github.com/anthropics/skills)
 - [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT)
 - [vercel-labs/agent-skills — web-design-guidelines](https://github.com/vercel-labs/agent-skills)
-- [emilkowalski/skill](https://github.com/emilkowalski/skill) — หลักการ animation (MIT)
+- [emilkowalski/skill](https://github.com/emilkowalski/skill) — animation principles (MIT)
 - [lottiefiles/motion-design-skill](https://github.com/lottiefiles/motion-design-skill) (MIT)
 - [ibelick/ui-skills](https://github.com/ibelick/ui-skills) (MIT)
-- [Its Hover](https://itshover.com) — แนวทางไอคอนเคลื่อนไหว (Apache-2.0)
-- [Prompt Motion](https://www.prompt-motion.com) — โครงสร้าง brief สำหรับวิดีโอ motion (prompt เป็นของผู้สร้างแต่ละคน)
+- [Its Hover](https://itshover.com) — animated icon approach (Apache-2.0)
+- [Prompt Motion](https://www.prompt-motion.com) — motion video brief structure (prompts belong to their creators)

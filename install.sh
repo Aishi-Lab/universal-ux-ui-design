@@ -45,7 +45,7 @@ place() { # $1 = parent dir
     rm -rf "$dest"
   fi
   if [ "$MODE" = "link" ]; then ln -s "$SRC" "$dest"; else
-    mkdir -p "$dest"; (cd "$SRC" && tar --exclude=.git --exclude='references/learned/sites' -cf - .) | (cd "$dest" && tar -xf -)
+    mkdir -p "$dest"; (cd "$SRC" && tar --exclude=.git --exclude='references/learned/sites' --exclude='tests/react/node_modules' --exclude='tests/react/dist' -cf - .) | (cd "$dest" && tar -xf -)
   fi
 }
 
@@ -86,4 +86,5 @@ fi
 
 echo
 echo "Done. Restart your agent, then ask e.g. \"ใช้ Universal UX/UI Design redesign หน้านี้\" or invoke /$NAME (Claude, Antigravity) or \$$NAME (Codex)."
-[ "$MODE" = "link" ] && echo "Update later with: git -C \"$SRC\" pull   (all agents share this copy)"
+if [ "$MODE" = "link" ]; then echo "Update later with: git -C \"$SRC\" pull   (all agents share this copy)"; fi
+exit 0

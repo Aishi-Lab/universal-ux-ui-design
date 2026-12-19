@@ -30,6 +30,7 @@ One workflow for designing new interfaces, redesigning existing ones, and auditi
 - `assets/motion/motion.css` + `motion.js` — drop-in, framework-free micro-interaction library (tokens, buttons, inputs, checkbox/switch/radio, tabs, popover/tooltip/dialog/sheet via @starting-style, toasts, stagger, FLIP, accordion, skeleton, progress, scroll reveal, View Transitions). `assets/motion/demo.html` shows every one.
 - `assets/motion/react/` — Motion (`motion/react`) presets, animated icon template, recipes (button, tabs with layoutId, dropdown, modal, bottom sheet with drag, toast stack, animated list).
 - `scripts/motion_lint.py` — lints CSS/JSX/TSX/Vue/Svelte for motion mistakes (transition: all, scale(0), ease-in entrances, long durations, layout-property animation, missing reduced motion, ungated hover, endless loops); exit code 1 on errors for CI.
+- `tests/run_all.sh` — the skill's own test suite (scripts, installer, every CSS/JS and React component in Chromium). Run it after changing anything in this folder.
 - `scripts/design_data.py` — shared palettes, styles and color math used by the scripts.
 
 Scripts need Python 3; screenshots, moodboard shots and visual_qa need `pip install playwright && playwright install chromium`; axe uses `npm i -g axe-core` or loads from CDN.

@@ -12,7 +12,11 @@ import argparse
 import html
 import json
 import os
+import signal
 import sys
+
+if hasattr(signal, 'SIGPIPE'):
+    signal.signal(signal.SIGPIPE, signal.SIG_DFL)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from design_data import contrast, fix_contrast, hex_norm  # noqa: E402

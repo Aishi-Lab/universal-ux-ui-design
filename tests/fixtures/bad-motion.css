@@ -1,0 +1,5 @@
+.a{transition:all .5s ease-in}
+.b:hover{transform:scale(1.1)}
+.c{animation:x 2s infinite}
+@keyframes x{from{width:0}to{width:10px}}
+.d{transform:scale(0)}

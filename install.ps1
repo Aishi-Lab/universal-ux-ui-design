@@ -22,7 +22,7 @@ function Place($parent) {
   New-Item -ItemType Directory -Force -Path $parent | Out-Null
   if (Test-Path $dest) { Remove-Item -Recurse -Force $dest }
   try { New-Item -ItemType Junction -Path $dest -Target $Src | Out-Null }
-  catch { robocopy $Src $dest /E /XD .git sites /NFL /NDL /NJH /NJS | Out-Null }
+  catch { robocopy $Src $dest /E /XD .git sites node_modules dist /NFL /NDL /NJH /NJS | Out-Null }
 }
 if ($Uninstall) {
   foreach ($d in $Targets.Values) { $p = Join-Path $d $Name; if (Test-Path $p) { Remove-Item -Recurse -Force $p; "removed $p" } }
