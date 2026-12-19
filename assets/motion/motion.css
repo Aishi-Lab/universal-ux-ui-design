@@ -1,0 +1,207 @@
+/* Universal UX/UI Design — micro-interaction library (motion.css)
+   Drop-in, framework-free. Spec: references/micro-interactions.md
+   All motion uses transform/opacity/colour, respects reduced motion, gates hover to fine pointers. */
+
+:root {
+  /* easing */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --ease-in: cubic-bezier(.55, 0, 1, .45);
+  --ease-sheet: cubic-bezier(.32, .72, 0, 1);
+  --ease-spring-soft: linear(0, .5 7%, .86 16%, 1.01 27%, 1.02 35%, 1 53%);
+  /* duration */
+  --dur-instant: 80ms;
+  --dur-fast: 140ms;
+  --dur-base: 200ms;
+  --dur-slow: 280ms;
+  --dur-sheet: 380ms;
+  /* distance */
+  --rise-sm: 6px;
+  --rise-md: 12px;
+  --press: .97;
+  /* colours used by components (override with your tokens) */
+  --mi-accent: var(--color-accent, #1F6F5C);
+  --mi-ring: color-mix(in srgb, var(--mi-accent) 45%, transparent);
+  --mi-surface: var(--color-surface, #fff);
+  --mi-border: var(--color-border, #D9D7D1);
+  --mi-text: var(--color-text, #1C1E21);
+  --mi-muted: var(--color-muted, #5B6168);
+  --mi-danger: var(--color-danger, #B3261E);
+  --mi-skeleton: color-mix(in srgb, var(--mi-text) 8%, transparent);
+}
+
+/* ---------- Buttons & links ---------- */
+.mi-press { transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) ease, color var(--dur-fast) ease; }
+.mi-press:active { transform: scale(var(--press)); transition-duration: var(--dur-instant); }
+
+@media (hover: hover) and (pointer: fine) {
+  .mi-hover-lift { transition: transform var(--dur-base) var(--ease-out); }
+  .mi-hover-lift:hover { transform: translateY(-1px); }
+}
+
+.mi-focus:focus-visible, .mi-input:focus-visible { outline: 2px solid var(--mi-accent); outline-offset: 2px; transition: outline-offset var(--dur-fast) var(--ease-out); }
+
+.mi-underline { text-decoration: none; background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 1px; position: relative; }
+.mi-underline::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform var(--dur-base) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .mi-underline:hover::after { transform: scaleX(1); transform-origin: left; }
+}
+.mi-underline:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+
+/* loading button: width locked by grid stacking, label and spinner cross-fade */
+.mi-btn-loading { display: inline-grid; place-items: center; }
+.mi-btn-loading > * { grid-area: 1 / 1; transition: opacity var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out); }
+.mi-btn-loading > .mi-spinner { opacity: 0; transform: scale(.8); }
+.mi-btn-loading[aria-busy="true"] > :not(.mi-spinner) { opacity: 0; }
+.mi-btn-loading[aria-busy="true"] > .mi-spinner { opacity: 1; transform: none; }
+
+/* ---------- Icons: check draw / success ---------- */
+.mi-check-draw path { stroke-dasharray: 24; stroke-dashoffset: 24; }
+.mi-check-draw.is-on path, .is-on > .mi-check-draw path { stroke-dashoffset: 0; transition: stroke-dashoffset 240ms var(--ease-out); }
+
+/* ---------- Forms ---------- */
+.mi-input { transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease; }
+.mi-input:focus { border-color: var(--mi-accent); box-shadow: 0 0 0 3px var(--mi-ring); outline: none; }
+
+.mi-float-label { position: relative; }
+.mi-float-label > label { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); transform-origin: left; pointer-events: none; color: var(--mi-muted); transition: transform var(--dur-base) var(--ease-out), color var(--dur-fast) ease; }
+.mi-float-label > input:focus + label, .mi-float-label > input:not(:placeholder-shown) + label { transform: translateY(-145%) scale(.85); color: var(--mi-accent); }
+
+.mi-shake { animation: mi-shake 260ms var(--ease-out) 1; }
+@keyframes mi-shake { 20% { transform: translateX(-4px); } 40% { transform: translateX(4px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+
+.mi-pop-in { animation: mi-pop-in var(--dur-base) var(--ease-out) both; }
+@keyframes mi-pop-in { from { opacity: 0; transform: scale(.9); } }
+
+/* checkbox: <label class="mi-checkbox"><input type="checkbox"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg> text</label> */
+.mi-checkbox { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; position: relative; min-height: 44px; }
+.mi-checkbox input { position: absolute; opacity: 0; width: 20px; height: 20px; margin: 0; }
+.mi-checkbox svg { width: 20px; height: 20px; border: 1.5px solid var(--mi-border); border-radius: 5px; background: var(--mi-surface); fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: background-color 120ms ease, border-color 120ms ease, transform var(--dur-instant) var(--ease-out); }
+.mi-checkbox svg path { stroke-dasharray: 16; stroke-dashoffset: 16; transition: stroke-dashoffset 160ms var(--ease-out) 40ms; }
+.mi-checkbox input:checked + svg { background: var(--mi-accent); border-color: var(--mi-accent); }
+.mi-checkbox input:checked + svg path { stroke-dashoffset: 0; }
+.mi-checkbox:active svg { transform: scale(.92); }
+.mi-checkbox input:focus-visible + svg { outline: 2px solid var(--mi-accent); outline-offset: 2px; }
+
+/* switch: <button class="mi-switch" role="switch" aria-checked="false"><span></span></button> */
+.mi-switch { --w: 44px; --h: 26px; width: var(--w); height: var(--h); border-radius: 999px; border: 0; padding: 3px; background: color-mix(in srgb, var(--mi-text) 22%, transparent); cursor: pointer; transition: background-color var(--dur-base) ease; }
+.mi-switch > span { display: block; width: calc(var(--h) - 6px); height: calc(var(--h) - 6px); border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgba(20, 20, 20, .2); transition: transform var(--dur-base) var(--ease-out); }
+.mi-switch[aria-checked="true"] { background: var(--mi-accent); }
+.mi-switch[aria-checked="true"] > span { transform: translateX(calc(var(--w) - var(--h))); }
+.mi-switch:focus-visible { outline: 2px solid var(--mi-accent); outline-offset: 2px; }
+
+.mi-radio { appearance: none; width: 20px; height: 20px; border: 1.5px solid var(--mi-border); border-radius: 50%; display: inline-grid; place-items: center; margin: 0; cursor: pointer; }
+.mi-radio::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--mi-accent); transform: scale(0.5); opacity: 0; transition: transform 160ms var(--ease-out), opacity 120ms ease; }
+.mi-radio:checked { border-color: var(--mi-accent); }
+.mi-radio:checked::before { transform: scale(1); opacity: 1; }
+
+/* ---------- Tabs: indicator positioned by MI.tabs() via --x / --w ---------- */
+.mi-tabs { position: relative; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.mi-tabs [role="tab"] { white-space: nowrap; flex: none; }
+.mi-tabs__indicator { position: absolute; left: 0; bottom: 0; height: 2px; width: 1px; background: var(--mi-accent); transform-origin: left; transform: translateX(var(--x, 0)) scaleX(var(--w, 0)); transition: transform var(--dur-base) var(--ease-in-out); }
+
+/* ---------- Overlays (no-JS enter/exit via @starting-style) ---------- */
+/* closed = exit state */
+.mi-tooltip { opacity: 0; transform: translateY(4px); transition: opacity 100ms ease, transform 100ms ease, display 100ms allow-discrete, overlay 100ms allow-discrete; }
+.mi-tooltip:popover-open, .mi-tooltip.is-open { opacity: 1; transform: none; transition-duration: var(--dur-fast); transition-timing-function: var(--ease-out); }
+@starting-style { .mi-tooltip:popover-open, .mi-tooltip.is-open { opacity: 0; transform: translateY(4px); } }
+
+/* closed = exit state, so ease-in is correct here */
+.mi-popover { transform-origin: var(--transform-origin, top left); opacity: 0; transform: translateY(-4px) scale(.96); transition: opacity 120ms ease, transform 120ms var(--ease-in), display 120ms allow-discrete, overlay 120ms allow-discrete; }
+.mi-popover:popover-open, .mi-popover.is-open { opacity: 1; transform: none; transition-duration: 180ms; transition-timing-function: var(--ease-out); }
+@starting-style { .mi-popover:popover-open, .mi-popover.is-open { opacity: 0; transform: translateY(-4px) scale(.96); } }
+
+/* closed = exit state */
+dialog.mi-dialog { opacity: 0; transform: scale(.96); transition: opacity 160ms ease, transform 160ms var(--ease-in), display 160ms allow-discrete, overlay 160ms allow-discrete; }
+dialog.mi-dialog[open] { opacity: 1; transform: none; transition-duration: 240ms; transition-timing-function: var(--ease-out); }
+@starting-style { dialog.mi-dialog[open] { opacity: 0; transform: scale(.96); } }
+dialog.mi-dialog::backdrop { background: rgb(15 15 15 / 0); transition: background-color 200ms ease, display 200ms allow-discrete, overlay 200ms allow-discrete; }
+dialog.mi-dialog[open]::backdrop { background: rgb(15 15 15 / .45); }
+@starting-style { dialog.mi-dialog[open]::backdrop { background: rgb(15 15 15 / 0); } }
+
+.mi-sheet { transform: translateY(100%); transition: transform var(--dur-sheet) var(--ease-sheet), display var(--dur-sheet) allow-discrete, overlay var(--dur-sheet) allow-discrete; }
+.mi-sheet[data-side="right"] { transform: translateX(100%); }
+.mi-sheet[data-side="left"] { transform: translateX(-100%); }
+.mi-sheet[open], .mi-sheet:popover-open, .mi-sheet.is-open { transform: none; }
+@starting-style { .mi-sheet[open], .mi-sheet:popover-open, .mi-sheet.is-open { transform: translateY(100%); } .mi-sheet[data-side="right"][open], .mi-sheet[data-side="right"].is-open { transform: translateX(100%); } .mi-sheet[data-side="left"][open], .mi-sheet[data-side="left"].is-open { transform: translateX(-100%); } }
+
+/* toast: stack container .mi-toaster, items .mi-toast ; MI.toast() manages them */
+.mi-toaster { position: fixed; inset: auto 16px 16px auto; display: grid; gap: 8px; z-index: 1000; justify-items: end; }
+.mi-toast { opacity: 1; transform: none; transition: opacity 180ms ease, transform var(--dur-slow) var(--ease-out); }
+@starting-style { .mi-toast { opacity: 0; transform: translateY(100%); } }
+.mi-toast.is-leaving { opacity: 0; transform: translateY(100%); transition-duration: 180ms; transition-timing-function: var(--ease-in); }
+
+/* ---------- Lists, cards, content ---------- */
+.mi-stagger > * { animation: mi-rise var(--dur-slow) var(--ease-out) both; animation-delay: calc(min(var(--i, 0), 7) * 40ms); }
+@keyframes mi-rise { from { opacity: 0; transform: translateY(var(--rise-sm)); } }
+
+.mi-collapse { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--dur-base) var(--ease-out), opacity var(--dur-fast) ease; }
+.mi-collapse > * { overflow: hidden; min-height: 0; }
+.mi-collapse[data-collapsed="true"] { grid-template-rows: 0fr; opacity: 0; }
+
+.mi-accordion > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
+.mi-accordion > summary::-webkit-details-marker { display: none; }
+.mi-accordion > summary::after { content: ""; width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform var(--dur-base) var(--ease-out); }
+.mi-accordion[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.mi-accordion::details-content { block-size: 0; overflow: clip; transition: block-size var(--dur-slow) var(--ease-out), content-visibility var(--dur-slow) allow-discrete; }
+.mi-accordion[open]::details-content { block-size: auto; }
+:root { interpolate-size: allow-keywords; }
+
+.mi-card { position: relative; transition: transform var(--dur-base) var(--ease-out); }
+.mi-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 10px 30px -12px rgb(20 20 20 / .25); opacity: 0; transition: opacity var(--dur-base) ease; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  .mi-card:hover { transform: translateY(-2px); }
+  .mi-card:hover::after { opacity: 1; }
+}
+.mi-card:active { transform: scale(.98); }
+
+.mi-like { transition: color var(--dur-fast) ease; }
+.mi-like[aria-pressed="true"] { color: var(--mi-danger); }
+.mi-like[aria-pressed="true"] svg { animation: mi-like 300ms var(--ease-out); }
+@keyframes mi-like { 40% { transform: scale(1.25); } }
+
+.mi-img { opacity: 0; transition: opacity var(--dur-base) ease; }
+.mi-img.is-loaded { opacity: 1; }
+
+/* ---------- System states ---------- */
+.mi-skeleton { background: linear-gradient(90deg, var(--mi-skeleton) 0 40%, color-mix(in srgb, var(--mi-text) 4%, transparent) 50%, var(--mi-skeleton) 60% 100%) 0 0 / 300% 100%; border-radius: 6px; animation: mi-shimmer 1.4s linear infinite; color: transparent; }
+@keyframes mi-shimmer { to { background-position: -150% 0; } }
+
+.mi-spinner { width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: mi-spin .8s linear infinite; }
+.mi-spinner.is-delayed { animation: mi-spin .8s linear infinite, mi-fade-in 1ms 300ms both; opacity: 0; }
+@keyframes mi-spin { to { transform: rotate(1turn); } }
+@keyframes mi-fade-in { to { opacity: 1; } }
+
+.mi-progress { height: 4px; background: var(--mi-skeleton); overflow: hidden; border-radius: 999px; }
+.mi-progress > span { display: block; height: 100%; background: var(--mi-accent); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform var(--dur-base) linear; }
+.mi-progress.is-indeterminate > span { width: 40%; transform: translateX(-100%); animation: mi-indet 1.2s var(--ease-in-out) infinite; }
+@keyframes mi-indet { to { transform: translateX(250%); } }
+
+/* ---------- Scroll ---------- */
+.mi-reveal { opacity: 0; transform: translateY(var(--rise-md)); transition: opacity 400ms ease, transform 400ms var(--ease-out); }
+.mi-reveal.is-visible { opacity: 1; transform: none; }
+
+.mi-scroll-progress { position: fixed; inset: 0 0 auto; height: 3px; background: var(--mi-accent); transform-origin: left; transform: scaleX(0); }
+@supports (animation-timeline: scroll()) {
+  .mi-scroll-progress { animation: mi-grow linear both; animation-timeline: scroll(root); }
+}
+@keyframes mi-grow { to { transform: scaleX(1); } }
+
+/* View Transitions (used by MI.navigate) */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-base); animation-timing-function: var(--ease-out); }
+
+/* ---------- Reduced motion: keep opacity/colour, drop movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .mi-press:active, .mi-card:hover, .mi-card:active, .mi-hover-lift:hover { transform: none; }
+  .mi-shake { animation: none; }
+  .mi-stagger > * { animation-name: mi-fade-in-from-0; animation-delay: 0ms; }
+  @keyframes mi-fade-in-from-0 { from { opacity: 0; } }
+  .mi-reveal { transform: none; }
+  .mi-tooltip, .mi-popover, dialog.mi-dialog, .mi-toast { transform: none !important; }
+  .mi-sheet { transition-property: opacity, display, overlay; }
+  .mi-like[aria-pressed="true"] svg { animation: none; }
+  .mi-skeleton { animation: none; }
+  .mi-progress.is-indeterminate > span { animation-duration: 3s; }
+  .mi-tabs__indicator, .mi-switch > span { transition-duration: 1ms; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}

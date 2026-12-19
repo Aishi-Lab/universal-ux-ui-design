@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Micro-interactions — Universal UX/UI Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="motion.css">
+<style>
+  :root { --color-bg:#F6F5F2; --color-surface:#FFFFFF; --color-text:#1C1E21; --color-muted:#5B6168; --color-accent:#1F6F5C; --color-border:#D9D7D1; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--color-bg); color:var(--color-text); font:400 16px/1.75 'Kanit','Montserrat',system-ui,sans-serif; }
+  header { padding:56px 40px 32px; border-bottom:2px solid var(--color-text); }
+  header small { font:600 11px 'Montserrat',sans-serif; letter-spacing:.1em; text-transform:uppercase; color:var(--color-muted); }
+  h1 { font:600 clamp(36px,6vw,72px)/1.15 'Kanit',sans-serif; margin:8px 0 0; }
+  main { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); }
+  section { padding:28px 40px 36px; border-right:1px solid var(--color-border); border-bottom:1px solid var(--color-border); }
+  h2 { font:500 20px/1.3 'Kanit',sans-serif; margin:0 0 4px; }
+  .spec { font:500 12px/1.5 'Montserrat',sans-serif; color:var(--color-muted); margin:0 0 20px; }
+  .row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .btn { height:44px; padding:0 20px; border:0; border-radius:6px; background:var(--color-accent); color:#fff; font:600 15px 'Kanit','Montserrat',sans-serif; cursor:pointer; }
+  .btn.ghost { background:transparent; color:var(--color-text); border:1px solid var(--color-border); }
+  .field { width:100%; height:48px; border:1px solid var(--color-border); border-radius:6px; padding:16px 12px 0; font:inherit; background:var(--color-surface); }
+  .card { background:var(--color-surface); border:1px solid var(--color-border); border-radius:8px; padding:16px; cursor:pointer; }
+  .mi-tabs [role=tab] { height:44px; padding:0 14px; border:0; background:none; font:500 15px 'Kanit',sans-serif; color:var(--color-muted); cursor:pointer; }
+  .mi-tabs [role=tab][aria-selected=true] { color:var(--color-text); }
+  .mi-tabs { border-bottom:1px solid var(--color-border); }
+  .mi-popover, .mi-tooltip { margin:0; border:1px solid var(--color-border); border-radius:8px; background:var(--color-surface); padding:6px; inset:auto; }
+  .mi-tooltip { background:#1C1E21; color:#fff; border:0; padding:4px 10px; font-size:13px; }
+  .menu button { display:block; width:100%; text-align:left; border:0; background:none; padding:8px 12px; border-radius:4px; font:inherit; cursor:pointer; }
+  .menu button:hover { background:#F0EFEA; }
+  dialog.mi-dialog { border:0; border-radius:12px; padding:28px; width:min(480px,92vw); }
+  .mi-sheet { position:fixed; inset:auto 0 0 0; margin:0; width:100%; max-width:none; border:0; border-radius:16px 16px 0 0; padding:28px 24px 40px; }
+  .mi-toast { background:#1C1E21; color:#fff; padding:12px 16px; border-radius:8px; display:flex; gap:16px; align-items:center; }
+  .mi-toast button { background:none; border:0; color:#9FE2C9; font:600 14px 'Montserrat',sans-serif; cursor:pointer; }
+  .list { display:grid; gap:8px; padding:0; margin:0; list-style:none; }
+  .list li { background:var(--color-surface); border:1px solid var(--color-border); border-radius:6px; padding:10px 14px; }
+  .like { background:none; border:1px solid var(--color-border); border-radius:999px; height:44px; padding:0 16px; display:inline-flex; gap:8px; align-items:center; cursor:pointer; font:inherit; }
+  .like svg { width:20px; height:20px; }
+  .num { font:700 40px 'Montserrat',sans-serif; font-variant-numeric:tabular-nums; }
+  .sk { height:14px; margin:8px 0; }
+  .mi-accordion { border-bottom:1px solid var(--color-border); }
+  .mi-accordion p { margin:0 0 12px; color:var(--color-muted); }
+</style>
+</head>
+<body>
+<div class="mi-scroll-progress" aria-hidden="true"></div>
+<header>
+  <small>Universal UX/UI Design · motion.css + motion.js</small>
+  <h1>Micro-interactions</h1>
+</header>
+<main>
+  <section>
+    <h2>ปุ่มกด / Button press</h2>
+    <p class="spec">press scale .97 · 80ms in / 140ms out · ease-out</p>
+    <div class="row">
+      <button class="btn mi-press mi-focus">บันทึก</button>
+      <button class="btn ghost mi-press mi-focus mi-hover-lift">ยกเลิก</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>ปุ่มโหลด / Loading button</h2>
+    <p class="spec">width locked · label ↔ spinner cross-fade 140ms</p>
+    <button class="btn mi-press mi-btn-loading" id="loadBtn"><span>ส่งคำสั่งซื้อ</span><span class="mi-spinner" aria-hidden="true"></span></button>
+  </section>
+
+  <section>
+    <h2>ช่องกรอก / Input</h2>
+    <p class="spec">floating label 200ms · error shake 260ms once</p>
+    <div class="mi-float-label"><input class="field mi-input" id="email" placeholder=" " type="email"><label for="email">อีเมล</label></div>
+    <div class="row" style="margin-top:12px"><button class="btn ghost mi-press" id="shakeBtn">ลองส่ง (ผิด)</button></div>
+  </section>
+
+  <section>
+    <h2>Checkbox · Switch · Radio</h2>
+    <p class="spec">check draw 160ms · thumb 200ms ease-out · dot scale .5→1</p>
+    <label class="mi-checkbox"><input type="checkbox"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 6.8"/></svg> จำฉันไว้</label>
+    <div class="row"><button class="mi-switch" role="switch" aria-checked="false" aria-label="แจ้งเตือน"><span></span></button> แจ้งเตือน</div>
+    <div class="row" style="margin-top:8px"><label class="row"><input class="mi-radio" type="radio" name="r" checked> รายเดือน</label><label class="row"><input class="mi-radio" type="radio" name="r"> รายปี</label></div>
+  </section>
+
+  <section>
+    <h2>แท็บ / Tabs</h2>
+    <p class="spec">indicator transform 200ms ease-in-out · arrow keys</p>
+    <div class="mi-tabs" role="tablist" id="tabs">
+      <button role="tab" aria-selected="true">ภาพรวม</button><button role="tab" aria-selected="false">รายงานยอดขาย</button><button role="tab" aria-selected="false">ตั้งค่า</button>
+      <span class="mi-tabs__indicator" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>เมนู · Tooltip</h2>
+    <p class="spec">popover from trigger · 180ms in / 120ms out · @starting-style</p>
+    <div class="row">
+      <button class="btn ghost mi-press" popovertarget="menu" id="menuBtn">ตัวเลือก ▾</button>
+      <button class="btn ghost mi-press" id="tipBtn" aria-describedby="tip">?</button>
+    </div>
+    <div popover id="menu" class="mi-popover menu" style="position:fixed"><button>แก้ไข</button><button>ทำสำเนา</button><button>ลบ</button></div>
+    <div popover="manual" id="tip" class="mi-tooltip" style="position:fixed">ช่วยเหลือ</div>
+  </section>
+
+  <section>
+    <h2>Modal · Sheet · Toast</h2>
+    <p class="spec">modal 240ms · sheet 380ms ease-sheet · toast 280/180ms</p>
+    <div class="row">
+      <button class="btn mi-press" id="openModal">Modal</button>
+      <button class="btn ghost mi-press" popovertarget="sheet">Sheet</button>
+      <button class="btn ghost mi-press" id="toastBtn">Toast</button>
+    </div>
+    <dialog class="mi-dialog" id="modal"><h2>ยืนยันการลบ</h2><p>ลบรายการนี้แล้วกู้คืนไม่ได้</p><div class="row"><button class="btn mi-press" id="closeModal">ลบ</button><button class="btn ghost mi-press" id="cancelModal">ยกเลิก</button></div></dialog>
+    <div popover id="sheet" class="mi-sheet"><h2>ตัวกรอง</h2><p>เลือกช่วงราคาและหมวดหมู่</p><button class="btn mi-press" popovertarget="sheet" popovertargetaction="hide">เสร็จ</button></div>
+  </section>
+
+  <section>
+    <h2>รายการ / List stagger</h2>
+    <p class="spec">rise 6px · stagger 40ms capped · replay</p>
+    <ul class="list mi-stagger" id="list"><li>คำสั่งซื้อ #1042</li><li>คำสั่งซื้อ #1041</li><li>คำสั่งซื้อ #1040</li><li>คำสั่งซื้อ #1039</li></ul>
+    <div class="row" style="margin-top:12px"><button class="btn ghost mi-press" id="replay">เล่นใหม่</button><button class="btn ghost mi-press" id="shuffle">สลับลำดับ (FLIP)</button></div>
+  </section>
+
+  <section>
+    <h2>การ์ด · ถูกใจ</h2>
+    <p class="spec">hover lift 2px (pointer) · press .98 · like pop 300ms</p>
+    <div class="card mi-card" tabindex="0">ห้องพักวิวทะเล · ฿2,400/คืน</div>
+    <div class="row" style="margin-top:12px"><button class="like mi-like mi-press" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.4-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg>ถูกใจ</button></div>
+  </section>
+
+  <section>
+    <h2>ตัวเลข · Skeleton · Progress</h2>
+    <p class="spec">count-up 700ms · shimmer 1.4s · progress scaleX</p>
+    <div class="num" id="num">0</div>
+    <div class="mi-skeleton sk" style="width:80%"></div><div class="mi-skeleton sk" style="width:55%"></div>
+    <div class="mi-progress" style="margin-top:12px"><span id="prog" style="--p:.35"></span></div>
+    <div class="mi-progress is-indeterminate" style="margin-top:8px"><span></span></div>
+  </section>
+
+  <section>
+    <h2>Accordion</h2>
+    <p class="spec">chevron 200ms · height via interpolate-size 280ms</p>
+    <details class="mi-accordion"><summary>คืนสินค้าได้ภายในกี่วัน</summary><p>ภายใน 30 วันนับจากวันที่ได้รับสินค้า</p></details>
+    <details class="mi-accordion"><summary>ชำระเงินแบบไหนได้บ้าง</summary><p>บัตรเครดิต พร้อมเพย์ และโอนผ่านธนาคาร</p></details>
+  </section>
+
+  <section>
+    <h2>ลิงก์ / Link</h2>
+    <p class="spec">underline grows from left, leaves to right · 200ms</p>
+    <p><a href="#" class="mi-underline mi-focus" style="color:var(--color-accent)">อ่านนโยบายความเป็นส่วนตัว</a></p>
+    <div class="mi-reveal" style="margin-top:24px" class="card">เลื่อนลงมาแล้วข้อความนี้จะค่อยๆ ปรากฏครั้งเดียว</div>
+  </section>
+</main>
+<script src="motion.js"></script>
+<script>
+  MI.tabs(document.getElementById('tabs'));
+  MI.stagger(document.getElementById('list'));
+  MI.switches(); MI.likes(); MI.reveal();
+  MI.countUp(document.getElementById('num'), 12840);
+  const loadBtn = document.getElementById('loadBtn');
+  loadBtn.onclick = () => MI.busy(loadBtn, new Promise(r => setTimeout(r, 1500))).then(() => MI.toast('สั่งซื้อเรียบร้อย', { action: { label: 'ดูคำสั่งซื้อ', onClick(){} } }));
+  document.getElementById('shakeBtn').onclick = () => MI.shake(document.getElementById('email'));
+  const modal = document.getElementById('modal');
+  document.getElementById('openModal').onclick = () => modal.showModal();
+  document.getElementById('closeModal').onclick = document.getElementById('cancelModal').onclick = () => modal.close();
+  document.getElementById('toastBtn').onclick = () => MI.toast('บันทึกการเปลี่ยนแปลงแล้ว');
+  const list = document.getElementById('list');
+  document.getElementById('replay').onclick = () => { list.classList.remove('mi-stagger'); list.offsetWidth; list.classList.add('mi-stagger'); };
+  document.getElementById('shuffle').onclick = () => { const play = MI.flip(list.children); [...list.children].reverse().forEach(li => list.append(li)); play(); };
+  // anchor menu & tooltip to their triggers
+  const menu = document.getElementById('menu'), menuBtn = document.getElementById('menuBtn');
+  menu.addEventListener('beforetoggle', e => { if (e.newState === 'open') { const r = menuBtn.getBoundingClientRect(); menu.style.left = r.left + 'px'; menu.style.top = (r.bottom + 6) + 'px'; } });
+  const tip = document.getElementById('tip'), tipBtn = document.getElementById('tipBtn'); let tipTimer;
+  const showTip = () => { tipTimer = setTimeout(() => { const r = tipBtn.getBoundingClientRect(); tip.style.left = r.left + 'px'; tip.style.top = (r.top - 36) + 'px'; tip.showPopover(); }, 400); };
+  const hideTip = () => { clearTimeout(tipTimer); if (tip.matches(':popover-open')) tip.hidePopover(); };
+  tipBtn.addEventListener('pointerenter', showTip); tipBtn.addEventListener('pointerleave', hideTip);
+  tipBtn.addEventListener('focus', showTip); tipBtn.addEventListener('blur', hideTip);
+  setInterval(() => { const p = document.getElementById('prog'); p.style.setProperty('--p', (Math.random() * .8 + .2).toFixed(2)); }, 1800);
+</script>
+</body>
+</html>

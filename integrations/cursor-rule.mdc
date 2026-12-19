@@ -1,0 +1,11 @@
+---
+description: UI/UX design, redesign, frontend components, animation and micro-interactions — follow the Universal UX/UI Design skill
+globs: ["**/*.{tsx,jsx,vue,svelte,astro,html,css,scss}"]
+alwaysApply: false
+---
+Follow the Universal UX/UI Design skill in `.agents/skills/universal-ux-ui-design/` (or `~/.cursor/skills/universal-ux-ui-design/`).
+Read `SKILL.md` first, then the reference the step needs (`references/micro-interactions.md` for any motion).
+- Fonts: Kanit (Thai/headings) + Montserrat (Latin/UI/numbers).
+- No AI-look defaults: no purple gradients, no Inter by default, no glassmorphism everywhere, no emoji icons, no hype copy.
+- Motion: transform/opacity only, tokens from `assets/motion/motion.css`, ease-out entrances, ≤300ms UI, reduced-motion handled, hover gated to fine pointers.
+- Before finishing: `python3 .agents/skills/universal-ux-ui-design/scripts/anti_slop_check.py <files>` and `scripts/motion_lint.py <files>`.

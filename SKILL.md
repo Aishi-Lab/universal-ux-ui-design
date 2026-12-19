@@ -1,6 +1,6 @@
 ---
 name: universal-ux-ui-design
-description: Design or redesign any UI/UX (web, app, landing page, dashboard) so it looks intentional and human-made, not generic AI. Use for new designs, redesigns, and design audits.
+description: Design, redesign or audit any UI/UX and frontend (web, app, landing page, dashboard) so it looks intentional and human-made, not generic AI, with a detailed micro-interaction and animation system. Use for new designs, redesigns, design reviews, frontend components and motion.
 ---
 
 # Universal UX/UI Design
@@ -24,11 +24,21 @@ One workflow for designing new interfaces, redesigning existing ones, and auditi
 - `scripts/remix_design.py` — turn extracted references into your own palette (new accent hue, re-tinted neutrals, Kanit + Montserrat) → feed to make_tokens.py.
 - `scripts/visual_qa.py` — screenshots at 360/768/1280/1920 and checks overflow, clipped (incl. Thai) text, tight Thai line-height, small tap targets, tiny text, missing alt/labels, plus an axe-core WCAG scan.
 - `scripts/learn_from_sites.py` — learns patterns from many professional sites (seed list in `references/pro-sites.txt`, extend to 1,000+) and writes `references/learned/learned-patterns.md`: real medians for type scale, line height, radius, spacing, accent hues, dark share, and how rare AI tells are, per category.
+- `references/micro-interactions.md` — the motion system: frequency gate, purpose, tool choice, easing/duration/spring tokens, a catalog of 50 micro-interactions with exact specs, accessibility, performance, review checklist, motion-spec template.
+- `references/animated-icons.md` — animated icon rules and motion vocabulary (Its Hover pattern).
+- `references/motion-prompts.md` — prompt templates for one micro-interaction (for any coding agent) and for short motion-graphics videos (Remotion / HyperFrames / HTML).
+- `assets/motion/motion.css` + `motion.js` — drop-in, framework-free micro-interaction library (tokens, buttons, inputs, checkbox/switch/radio, tabs, popover/tooltip/dialog/sheet via @starting-style, toasts, stagger, FLIP, accordion, skeleton, progress, scroll reveal, View Transitions). `assets/motion/demo.html` shows every one.
+- `assets/motion/react/` — Motion (`motion/react`) presets, animated icon template, recipes (button, tabs with layoutId, dropdown, modal, bottom sheet with drag, toast stack, animated list).
+- `scripts/motion_lint.py` — lints CSS/JSX/TSX/Vue/Svelte for motion mistakes (transition: all, scale(0), ease-in entrances, long durations, layout-property animation, missing reduced motion, ungated hover, endless loops); exit code 1 on errors for CI.
 - `scripts/design_data.py` — shared palettes, styles and color math used by the scripts.
 
 Scripts need Python 3; screenshots, moodboard shots and visual_qa need `pip install playwright && playwright install chromium`; axe uses `npm i -g axe-core` or loads from CDN.
 
 Read the reference files when you reach the step that needs them, not all at once.
+
+## Works in any agent
+
+This folder follows the open Agent Skills format, so the same files work in Claude (app and Claude Code), OpenAI Codex, Google Antigravity (`agy`) and Gemini CLI, Cursor, and other agents that read `SKILL.md`. Paths in this file are relative to the skill folder. When an agent can't run scripts, follow the references by hand. `install.sh` / `install.ps1` install it for every agent found on the machine; `integrations/` holds rule files for tools without skill support.
 
 ## House fonts (default)
 
@@ -99,6 +109,20 @@ Use `references/ui-components.md` for component specs and the layout pattern of 
 
 Full list: `references/ux-checklist.md`.
 
+## 4b. Micro-interactions and motion
+
+Read `references/micro-interactions.md` before adding any motion. In order:
+1. **Gate:** how often is it seen? High-frequency or keyboard actions get no animation.
+2. **Purpose:** name it (feedback, orientation, state, continuity, explanation, delight). No purpose → no motion.
+3. **Tool:** cheapest that works: CSS transition → `@starting-style` → keyframes → View Transitions → WAAPI → Motion → GSAP/Lottie (marketing only).
+4. **Spec from tokens:** use `assets/motion/motion.css` variables (or `react/presets.ts`): ease-out for entrances, ≤300 ms UI, exits ~70% of entrances, start scale ≥ .95, transform/opacity only, popovers from their trigger, stagger 40 ms capped at 300 ms.
+5. **Ship with it:** reduced-motion variant (opacity only), hover gated to fine pointers, interruptible (transitions/springs), keyboard parity.
+6. **Every interactive element needs its states designed:** hover, press, focus-visible, disabled, loading, success, error. Use the catalog's spec for each.
+7. **Icons:** animate only inside controls, once, mimicking the action (`references/animated-icons.md`).
+8. **Check:** `python3 scripts/motion_lint.py <files>` must report 0 errors; trigger each interaction rapidly and with reduced motion on.
+
+For a motion video or marketing animation, write the brief with `references/motion-prompts.md` §2.
+
 ## 5. Anti-AI-look rules (must pass)
 
 Avoid unless there is a specific stated reason:
@@ -127,7 +151,7 @@ Add at least two signature details from the chosen direction: a distinctive grid
 
 ## 7. Audit
 
-1. If the design is code (HTML/CSS/JSX/TSX/Vue/Svelte), run:
+1. If the design is code (HTML/CSS/JSX/TSX/Vue/Svelte), also run `python3 scripts/motion_lint.py <file-or-folder>` (motion review), then:
    `python3 scripts/anti_slop_check.py <file-or-folder>`
    It prints each finding with file and line, contrast failures, and an AI-look score 0 to 100 (lower is better: 0–29 distinctive, 30–59 some generic patterns, 60+ reads as AI-made). If the design is an image or description, score it by hand with the step 5 list.
 2. If the page can be opened (URL or HTML file), run `python3 scripts/visual_qa.py <url-or-file> -o qa` and look at the screenshots and report.
