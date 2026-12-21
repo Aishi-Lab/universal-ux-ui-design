@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT · Copyright (c) 2026 Maythasit (Aishi-Lab) · Universal UX/UI Design
 # Universal UX/UI Design — install for every coding agent on this machine.
 #
 #   ./install.sh                 global: Claude Code, Codex, Antigravity (agy), Gemini CLI, Cursor, ~/.agents

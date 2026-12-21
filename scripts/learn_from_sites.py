@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Maythasit (Aishi-Lab) · Universal UX/UI Design
 """Learn design patterns from many professional websites (hundreds to 1,000+).
 
 Usage:

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT · Copyright (c) 2026 Maythasit (Aishi-Lab) · Universal UX/UI Design
 # Universal UX/UI Design — Windows installer for every coding agent.
 #   powershell -ExecutionPolicy Bypass -File install.ps1               # global
 #   powershell -ExecutionPolicy Bypass -File install.ps1 -Project C:\code\myapp

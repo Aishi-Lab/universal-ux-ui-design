@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Maythasit (Aishi-Lab) · Universal UX/UI Design
 """Generate design tokens (CSS variables, Tailwind config, theme.json) with Kanit + Montserrat.
 
 Usage:

@@ -10,7 +10,7 @@
 
 It works in Claude (app and Claude Code), OpenAI Codex, Google Antigravity (`agy`), Gemini CLI, Cursor, and any agent that reads `SKILL.md` or `AGENTS.md`. Default fonts are **Kanit** (Thai, headings) and **Montserrat** (Latin, UI, numbers).
 
-![tests](https://img.shields.io/badge/tests-315%20passing-1F6F5C) ![agents](https://img.shields.io/badge/agents-Claude%20%C2%B7%20Codex%20%C2%B7%20Antigravity%20%C2%B7%20Gemini%20%C2%B7%20Cursor-555555)
+![tests](https://img.shields.io/badge/tests-315%20passing-1F6F5C) ![agents](https://img.shields.io/badge/agents-Claude%20%C2%B7%20Codex%20%C2%B7%20Antigravity%20%C2%B7%20Gemini%20%C2%B7%20Cursor-555555) ![license](https://img.shields.io/badge/license-MIT-1F6F5C)
 
 ---
 
@@ -214,6 +214,7 @@ universal-ux-ui-design/
 ├── SKILL.md                  # the workflow agents follow
 ├── assets/motion/            # micro-interaction library (CSS, JS, React)
 ├── integrations/             # rule files for AGENTS.md, GEMINI.md, Cursor, Windsurf, Copilot
+├── LICENSE · THIRD_PARTY_NOTICES.md
 ├── install.sh / install.ps1  # install for every agent
 ├── references/               # design references
 ├── scripts/                  # 11 Python tools
@@ -231,6 +232,12 @@ universal-ux-ui-design/
 
 - Sites that block bots or render everything with JavaScript may extract incompletely. Use `--screenshot`, or save the page as HTML and pass the file.
 - axe-core finds roughly a third of accessibility problems; still review by hand with `ux-checklist.md`.
+
+## License
+
+[MIT](LICENSE) © 2026 Maythasit (Aishi-Lab). You may use, change and share this skill, including commercially, as long as the copyright notice and licence text stay with it.
+
+Sources that informed the skill, the licences of their originals, font licences and the dependency licences are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). `references/learned/` holds measurements only (sizes, colours, breakpoints), never site content.
 
 ## Credits
 

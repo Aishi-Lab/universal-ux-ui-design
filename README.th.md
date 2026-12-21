@@ -10,7 +10,7 @@
 
 ใช้ได้กับ Claude (แอปและ Claude Code), OpenAI Codex, Google Antigravity (`agy`), Gemini CLI, Cursor และ agent อื่นที่อ่าน `SKILL.md` หรือ `AGENTS.md` ฟอนต์เริ่มต้นคือ **Kanit** (ภาษาไทย / หัวเรื่อง) และ **Montserrat** (ภาษาอังกฤษ / ตัวเลข / UI)
 
-![tests](https://img.shields.io/badge/tests-315%20passing-1F6F5C) ![agents](https://img.shields.io/badge/agents-Claude%20%C2%B7%20Codex%20%C2%B7%20Antigravity%20%C2%B7%20Gemini%20%C2%B7%20Cursor-555555)
+![tests](https://img.shields.io/badge/tests-315%20passing-1F6F5C) ![agents](https://img.shields.io/badge/agents-Claude%20%C2%B7%20Codex%20%C2%B7%20Antigravity%20%C2%B7%20Gemini%20%C2%B7%20Cursor-555555) ![license](https://img.shields.io/badge/license-MIT-1F6F5C)
 
 ---
 
@@ -202,6 +202,7 @@ universal-ux-ui-design/
 ├── SKILL.md            # ขั้นตอนทำงานที่ agent ทำตาม
 ├── assets/motion/      # ไลบรารี micro-interaction (CSS, JS, React)
 ├── integrations/       # ไฟล์กฎสำหรับ AGENTS.md, GEMINI.md, Cursor, Windsurf, Copilot
+├── LICENSE · THIRD_PARTY_NOTICES.md
 ├── install.sh / install.ps1  # ติดตั้งให้ทุก agent
 ├── references/         # คู่มืออ้างอิงการออกแบบ
 ├── scripts/            # เครื่องมือ Python 11 ตัว
@@ -228,6 +229,12 @@ universal-ux-ui-design/
 
 - เว็บที่บล็อกบอต หรือสร้างหน้าด้วย JavaScript ทั้งหมด อาจดึงข้อมูลได้ไม่ครบ ให้ใช้ `--screenshot` หรือเซฟหน้าเว็บเป็น HTML แล้วส่งไฟล์เข้าไปแทน
 - axe-core ตรวจได้ประมาณหนึ่งในสามของปัญหา accessibility ทั้งหมด ยังควรตรวจด้วยตาตาม `ux-checklist.md`
+
+## ลิขสิทธิ์
+
+[MIT](LICENSE) © 2026 Maythasit (Aishi-Lab) ใช้ แก้ไข และแจกจ่ายต่อได้ รวมถึงใช้เชิงพาณิชย์ โดยต้องคงข้อความลิขสิทธิ์และข้อความสัญญาอนุญาตไว้
+
+แหล่งที่ใช้เป็นแนวคิดพร้อมสัญญาอนุญาตของต้นฉบับ, สัญญาอนุญาตของฟอนต์ และของ dependency อยู่ใน [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) ส่วน `references/learned/` เก็บเฉพาะค่าที่วัดได้ (ขนาด สี breakpoint) ไม่มีเนื้อหาของเว็บใดๆ
 
 ## เครดิต
 

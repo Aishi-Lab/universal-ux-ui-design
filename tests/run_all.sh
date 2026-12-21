@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT · Copyright (c) 2026 Maythasit (Aishi-Lab) · Universal UX/UI Design
 # Runs the whole test suite: scripts + installer, CSS/JS components, the 20 signature interactions, React components (all in Chromium).
 cd "$(dirname "$0")/.."
 code=0

@@ -10,7 +10,7 @@
 
 Claude(アプリ / Claude Code)、OpenAI Codex、Google Antigravity(`agy`)、Gemini CLI、Cursor など、`SKILL.md` や `AGENTS.md` を読むエージェントで動作します。標準フォントは **Kanit**(タイ語・見出し)と **Montserrat**(欧文・UI・数字)です。
 
-![tests](https://img.shields.io/badge/tests-315%20passing-1F6F5C) ![agents](https://img.shields.io/badge/agents-Claude%20%C2%B7%20Codex%20%C2%B7%20Antigravity%20%C2%B7%20Gemini%20%C2%B7%20Cursor-555555)
+![tests](https://img.shields.io/badge/tests-315%20passing-1F6F5C) ![agents](https://img.shields.io/badge/agents-Claude%20%C2%B7%20Codex%20%C2%B7%20Antigravity%20%C2%B7%20Gemini%20%C2%B7%20Cursor-555555) ![license](https://img.shields.io/badge/license-MIT-1F6F5C)
 
 ---
 
@@ -214,6 +214,7 @@ universal-ux-ui-design/
 ├── SKILL.md                  # エージェントが従うワークフロー
 ├── assets/motion/            # マイクロインタラクションのライブラリ(CSS、JS、React)
 ├── integrations/             # AGENTS.md、GEMINI.md、Cursor、Windsurf、Copilot 用ルール
+├── LICENSE · THIRD_PARTY_NOTICES.md
 ├── install.sh / install.ps1  # 全エージェントへのインストール
 ├── references/               # デザインのリファレンス
 ├── scripts/                  # Python ツール 11 本
@@ -231,6 +232,12 @@ universal-ux-ui-design/
 
 - ボットをブロックするサイトや、すべてを JavaScript で描画するサイトは抽出が不完全になることがあります。`--screenshot` を使うか、ページを HTML で保存してファイルを渡してください。
 - axe-core が見つけられるのはアクセシビリティ問題のおよそ 3 分の 1 です。`ux-checklist.md` で目視の確認も行ってください。
+
+## ライセンス
+
+[MIT](LICENSE) © 2026 Maythasit (Aishi-Lab)。著作権表示とライセンス文を残せば、商用を含めて自由に使用・改変・再配布できます。
+
+参考にしたプロジェクトとその元ライセンス、フォントと依存パッケージのライセンスは [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) にまとめています。`references/learned/` に含まれるのは計測値(サイズ、色、ブレークポイント)だけで、サイトのコンテンツは含みません。
 
 ## クレジット
 

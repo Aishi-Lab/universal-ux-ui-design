@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Maythasit (Aishi-Lab) · Universal UX/UI Design
 """Check every text/background pair in a palette against WCAG and suggest fixes.
 
 Usage:

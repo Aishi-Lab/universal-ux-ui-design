@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT · Copyright (c) 2026 Maythasit (Aishi-Lab) · Universal UX/UI Design
 // Universal UX/UI Design — micro-interaction recipes for React + Motion.
 // Each recipe follows references/micro-interactions.md (gate → purpose → tokens → reduced motion).
 "use client";

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Maythasit (Aishi-Lab) · Universal UX/UI Design
 """Visual + accessibility QA of a page at 4 screen widths (needs Playwright).
 
 Usage:

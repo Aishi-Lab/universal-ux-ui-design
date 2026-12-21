@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT · Copyright (c) 2026 Maythasit (Aishi-Lab) · Universal UX/UI Design
 # Tests every Python tool in scripts/, the installer, and that every file the docs mention exists.
 # Run: bash tests/test_scripts.sh      (Playwright needed for visual_qa / screenshots)
 set -u

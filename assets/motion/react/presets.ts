@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT · Copyright (c) 2026 Maythasit (Aishi-Lab) · Universal UX/UI Design
 // Universal UX/UI Design — Motion (motion/react) presets
 // npm i motion   ·   import { motion, AnimatePresence } from "motion/react"
 // Values mirror references/micro-interactions.md and motion.css tokens.

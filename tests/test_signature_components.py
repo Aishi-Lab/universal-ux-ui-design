@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Maythasit (Aishi-Lab) · Universal UX/UI Design
 """Browser tests for the 20 signature micro-interactions (assets/motion/signature.css + signature.js).
 
 Run: python3 tests/test_signature_components.py      (needs Playwright + Chromium)

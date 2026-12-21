@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT · Copyright (c) 2026 Maythasit (Aishi-Lab) · Universal UX/UI Design */
 /* Universal UX/UI Design — 20 signature micro-interactions, behaviour (signature.js)
    motion-lint: tier=signature
    Load after motion.js. Exposes MI.sig.*. Every helper respects prefers-reduced-motion. */

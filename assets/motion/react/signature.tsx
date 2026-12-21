@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT · Copyright (c) 2026 Maythasit (Aishi-Lab) · Universal UX/UI Design
 // Universal UX/UI Design — signature micro-interactions for React + Motion (motion/react).
 // Same specs as assets/motion/signature.css (references/micro-interactions.md §3b). All respect reduced motion.
 "use client";

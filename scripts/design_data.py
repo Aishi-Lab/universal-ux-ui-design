@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Maythasit (Aishi-Lab) · Universal UX/UI Design
 """Shared design data and color helpers for the Universal UX/UI Design scripts."""
 import colorsys
 import re

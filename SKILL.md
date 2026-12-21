@@ -1,6 +1,7 @@
 ---
 name: universal-ux-ui-design
 description: Design, redesign or audit any UI/UX and frontend (web, app, landing page, dashboard) so it looks intentional and human-made, not generic AI, with a detailed micro-interaction and animation system. Use for new designs, redesigns, design reviews, frontend components and motion.
+license: MIT (see LICENSE)
 ---
 
 # Universal UX/UI Design

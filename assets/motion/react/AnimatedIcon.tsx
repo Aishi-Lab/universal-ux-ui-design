@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT · Copyright (c) 2026 Maythasit (Aishi-Lab) · Universal UX/UI Design
 // Animated icon template — the "Its Hover" pattern (itshover.com, Apache-2.0), rewritten as a generic starter.
 // Idea: the icon is a normal SVG; motion runs only when its *control* is hovered/focused, once, then returns.
 // The parent can also trigger it imperatively (e.g. after "Saved") through the ref handle.

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Maythasit (Aishi-Lab) · Universal UX/UI Design
 """Scan HTML/CSS/JSX/TSX/Vue/Svelte files for AI-look patterns and contrast issues.
 
 Usage: python3 anti_slop_check.py <file-or-folder> [more paths...]

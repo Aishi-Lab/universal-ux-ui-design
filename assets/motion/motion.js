@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT · Copyright (c) 2026 Maythasit (Aishi-Lab) · Universal UX/UI Design */
 /* Universal UX/UI Design — micro-interaction helpers (motion.js)
    No dependencies. Pair with motion.css. Every helper respects prefers-reduced-motion.
    Usage: <script src="motion.js"></script> then MI.reveal(), MI.tabs(el), MI.toast("Saved") ... */

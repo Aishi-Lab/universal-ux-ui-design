@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Maythasit (Aishi-Lab) · Universal UX/UI Design
 """Render and drive every React + Motion component in assets/motion/react.
 
 Needs Node 18+, then (first run installs deps):

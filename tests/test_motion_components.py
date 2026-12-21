@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Maythasit (Aishi-Lab) · Universal UX/UI Design
 """Browser tests for every CSS/JS micro-interaction in assets/motion (motion.css + motion.js + demo.html).
 
 Needs: pip install playwright && playwright install chromium

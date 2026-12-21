@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT · Copyright (c) 2026 Maythasit (Aishi-Lab) · Universal UX/UI Design
 // Test harness: renders every React component from assets/motion/react so tests can drive them.
 import { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
