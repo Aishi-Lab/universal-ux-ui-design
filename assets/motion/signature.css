@@ -1,0 +1,142 @@
+/* Universal UX/UI Design — 20 signature micro-interactions (signature.css)
+   Load after motion.css. Behaviour helpers in signature.js (MI.sig.*). Spec: references/micro-interactions.md §3b.
+   motion-lint: tier=signature
+   Tiers: these are "occasional" or "rare" moments; don't put them on high-frequency controls. */
+
+/* 1. 3D tilt — card follows the pointer (fine pointers only), with a soft glare */
+.mi-tilt { --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%; transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d; transition: transform 400ms var(--ease-out); position: relative; }
+.mi-tilt.is-tilting { transition-duration: 80ms; }
+.mi-tilt::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(circle at var(--gx) var(--gy), rgb(255 255 255 / .35), transparent 55%); opacity: 0; transition: opacity var(--dur-base) ease; }
+.mi-tilt.is-tilting::before { opacity: 1; }
+
+/* 2. Number pop-in — only the digits that change roll in */
+.mi-num { display: inline-flex; font-variant-numeric: tabular-nums; overflow: hidden; }
+.mi-num > span { display: inline-block; }
+.mi-num > span.is-new { animation: mi-digit-in 380ms var(--ease-out) both; animation-delay: calc(var(--d, 0) * 30ms); }
+@keyframes mi-digit-in { from { transform: translateY(70%); opacity: 0; filter: blur(4px); } }
+
+/* 3. Text state swaps — old label leaves up, new one rises; width eases between them */
+.mi-swap { /* motion-lint-allow layout-prop-animation — one inline label, width must follow the text */ display: inline-grid; vertical-align: bottom; overflow: hidden; transition: width 260ms var(--ease-out); }
+.mi-swap > span { grid-area: 1 / 1; white-space: nowrap; }
+.mi-swap > .is-out { animation: mi-swap-out 200ms var(--ease-in) both; }
+.mi-swap > .is-in { animation: mi-swap-in 260ms var(--ease-out) both; }
+@keyframes mi-swap-out { to { transform: translateY(-80%); opacity: 0; filter: blur(3px); } }
+@keyframes mi-swap-in { from { transform: translateY(80%); opacity: 0; filter: blur(3px); } }
+
+/* 4. Confetti burst — particles are created by MI.sig.confetti() (WAAPI); host only */
+.mi-confetti-piece { position: fixed; width: 8px; height: 12px; border-radius: 2px; pointer-events: none; z-index: 9999; }
+
+/* 5. Gooey plus reveal — actions blob out of the + (SVG goo filter injected by signature.js) */
+.mi-goo { position: relative; display: inline-grid; place-items: center; filter: url(#mi-goo); }
+.mi-goo > * { grid-area: 1 / 1; }
+.mi-goo__item { width: 44px; height: 44px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--mi-accent); color: #fff; transform: translateY(0) scale(.6); opacity: 0; transition: transform 420ms var(--ease-out), opacity 200ms ease; transition-delay: calc(var(--i, 0) * 40ms); cursor: pointer; }
+.mi-goo.is-open .mi-goo__item { transform: translateY(calc((var(--i) + 1) * -56px)) scale(1); opacity: 1; }
+.mi-goo__toggle { width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--mi-accent); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; z-index: 1; }
+.mi-goo__toggle > span { display: inline-block; transition: transform 300ms var(--ease-out); }
+.mi-goo.is-open .mi-goo__toggle > span { transform: rotate(45deg); }
+
+/* 6. Icon swap — two icons cross-fade with scale, blur and a quarter turn */
+.mi-icon-swap { display: inline-grid; place-items: center; }
+.mi-icon-swap > * { grid-area: 1 / 1; transition: opacity 200ms ease, transform 260ms var(--ease-out), filter 200ms ease; }
+.mi-icon-swap > :last-child, .mi-icon-swap[data-state="b"] > :first-child { opacity: 0; transform: scale(.5) rotate(-45deg); filter: blur(2px); }
+.mi-icon-swap[data-state="b"] > :last-child { opacity: 1; transform: none; filter: none; }
+
+/* 7. Success check — circle draws, then the tick, then a small settle */
+.mi-success { width: 56px; height: 56px; color: var(--mi-accent); }
+.mi-success circle { stroke-dasharray: 151; stroke-dashoffset: 151; }
+.mi-success path { stroke-dasharray: 36; stroke-dashoffset: 36; }
+.mi-success.is-on { animation: mi-settle 300ms var(--ease-out) 520ms; }
+.mi-success.is-on circle { stroke-dashoffset: 0; transition: stroke-dashoffset 380ms var(--ease-out); }
+.mi-success.is-on path { stroke-dashoffset: 0; transition: stroke-dashoffset 240ms var(--ease-out) 300ms; }
+@keyframes mi-settle { 50% { transform: scale(1.06); } }
+
+/* 8. Avatar group hover — the stack spreads, the hovered face lifts and shows its name */
+.mi-avatars { display: flex; padding-left: 10px; }
+.mi-avatars > * { --i: 0; width: 40px; height: 40px; border-radius: 50%; margin-left: -10px; border: 2px solid var(--mi-surface); position: relative; transition: transform 260ms var(--ease-out); display: grid; place-items: center; font: 600 14px/1 inherit; color: #fff; }
+.mi-avatars > *::after { content: attr(data-name); position: absolute; bottom: calc(100% + 6px); left: 50%; translate: -50% 4px; white-space: nowrap; font-size: 12px; background: var(--mi-text); color: #fff; padding: 2px 8px; border-radius: 4px; opacity: 0; transition: opacity 140ms ease, translate 140ms var(--ease-out); pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  .mi-avatars:hover > * { transform: translateX(calc(var(--i) * 8px)); }
+  .mi-avatars > *:hover { transform: translateX(calc(var(--i) * 8px)) translateY(-4px); z-index: 2; }
+  .mi-avatars > *:hover::after { opacity: 1; translate: -50% 0; }
+}
+
+/* 9. Card stack hover — stacked cards fan out */
+.mi-stack { position: relative; display: grid; }
+.mi-stack > * { grid-area: 1 / 1; transition: transform 320ms var(--ease-out); transform: translateY(calc(var(--i, 0) * -6px)) scale(calc(1 - var(--i, 0) * .04)); z-index: calc(10 - var(--i, 0)); }
+@media (hover: hover) and (pointer: fine) {
+  .mi-stack:hover > * { transform: translateX(calc(var(--i, 0) * 18px)) translateY(calc(var(--i, 0) * -14px)) rotate(calc(var(--i, 0) * 4deg)); }
+}
+.mi-stack:focus-within > * { transform: translateX(calc(var(--i, 0) * 18px)) translateY(calc(var(--i, 0) * -14px)) rotate(calc(var(--i, 0) * 4deg)); }
+
+/* 10. Error state shake — see .mi-shake in motion.css (+ red border via .is-invalid) */
+.mi-input.is-invalid { border-color: var(--mi-danger); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mi-danger) 25%, transparent); }
+
+/* 11. Input clear with dissolve — letters float up and blur away (MI.sig.clearDissolve) */
+.mi-dissolve { position: absolute; pointer-events: none; white-space: pre; display: flex; align-items: center; }
+.mi-dissolve > span { display: inline-block; animation: mi-dissolve 420ms var(--ease-out) both; animation-delay: calc(var(--d, 0) * 18ms); }
+@keyframes mi-dissolve { to { opacity: 0; filter: blur(4px); transform: translate(var(--dx, 0), -10px) scale(.9); } }
+
+/* 12. Skeleton loader and reveal — skeleton fades out, content fades/unblurs in, staggered */
+.mi-load { display: grid; }
+.mi-load > * { grid-area: 1 / 1; }
+.mi-load > .mi-load__skeleton { transition: opacity 200ms ease; }
+.mi-load > .mi-load__content > * { opacity: 0; }
+.mi-load.is-loaded > .mi-load__skeleton { opacity: 0; pointer-events: none; }
+.mi-load.is-loaded > .mi-load__content > * { animation: mi-unblur 360ms var(--ease-out) both; animation-delay: calc(min(var(--i, 0), 6) * 50ms + 80ms); }
+@keyframes mi-unblur { from { opacity: 0; filter: blur(6px); transform: translateY(4px); } to { opacity: 1; } }
+
+/* 13. Text reveal — words rise out of a blur, one after another (MI.sig.splitWords) */
+.mi-text-reveal .w { display: inline-block; opacity: 0; }
+.mi-text-reveal.is-visible .w { animation: mi-word 520ms var(--ease-out) both; animation-delay: calc(min(var(--i, 0), 24) * 35ms); }
+@keyframes mi-word { from { opacity: 0; filter: blur(8px); transform: translateY(35%); } to { opacity: 1; } }
+
+/* 14. Shimmer text — a light sweep across text while something is working ("กำลังคิด…") */
+.mi-shimmer-text { --c: var(--mi-muted); color: transparent; background: linear-gradient(100deg, var(--c) 40%, color-mix(in srgb, var(--c) 25%, white) 50%, var(--c) 60%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; animation: mi-shimmer-text 1.6s linear infinite; }
+@keyframes mi-shimmer-text { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+
+/* 15. Organic shimmer — soft drifting light instead of a mechanical stripe (loader) */
+.mi-skeleton-organic { position: relative; overflow: hidden; border-radius: 8px; background: var(--mi-skeleton); }
+.mi-skeleton-organic::before, .mi-skeleton-organic::after { content: ""; position: absolute; inset: -60%; background: radial-gradient(closest-side, rgb(255 255 255 / .55), transparent); animation: mi-drift 3.2s ease-in-out infinite alternate; }
+.mi-skeleton-organic::after { animation-duration: 4.4s; animation-delay: -1.3s; background: radial-gradient(closest-side, rgb(255 255 255 / .35), transparent 70%); }
+@keyframes mi-drift { 0% { transform: translate(-35%, -10%) scale(.7); } 50% { transform: translate(10%, 15%) scale(1); } 100% { transform: translate(40%, -5%) scale(.8); } }
+
+/* 16. Dropdown menu morph — the button itself grows into the menu (clip-path) */
+.mi-morph { position: relative; display: inline-block; }
+.mi-morph__panel { position: absolute; top: 0; left: 0; min-width: 220px; background: var(--mi-surface); border: 1px solid var(--mi-border); border-radius: 12px; padding: 52px 6px 6px; box-shadow: 0 16px 40px -16px rgb(20 20 20 / .3); clip-path: inset(0 calc(100% - var(--bw, 120px)) calc(100% - var(--bh, 44px)) 0 round 8px); opacity: 0; pointer-events: none; transition: clip-path 320ms var(--ease-out), opacity 120ms ease 200ms; z-index: 20; }
+.mi-morph.is-open .mi-morph__panel { clip-path: inset(0 round 12px); opacity: 1; pointer-events: auto; transition: clip-path 320ms var(--ease-out), opacity 1ms; }
+.mi-morph__panel > * { opacity: 0; transform: translateY(-4px); transition: opacity 120ms ease, transform 160ms var(--ease-out); }
+.mi-morph.is-open .mi-morph__panel > * { opacity: 1; transform: none; transition-delay: calc(100ms + var(--i, 0) * 30ms); }
+.mi-morph > button { position: relative; z-index: 21; }
+
+/* 17. Toast open/close — see .mi-toast in motion.css (enter from bottom, pause on hover, exit faster) */
+
+/* 18. Like button — pop + a ring of particles (particles from MI.sig.likeBurst) */
+.mi-like-burst { position: absolute; width: 6px; height: 6px; border-radius: 50%; pointer-events: none; }
+
+/* 19. Learn more hover — the arrow's shaft grows and the head slides */
+.mi-learn { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--mi-accent); font-weight: 600; }
+.mi-learn svg { width: 18px; height: 18px; overflow: visible; }
+.mi-learn .shaft { transform: scaleX(0); transform-origin: 4px 50%; transition: transform 220ms var(--ease-out); }
+.mi-learn .head { transition: transform 220ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .mi-learn:hover .shaft { transform: scaleX(1); }
+  .mi-learn:hover .head { transform: translateX(4px); }
+}
+.mi-learn:focus-visible .shaft { transform: scaleX(1); }
+.mi-learn:focus-visible .head { transform: translateX(4px); }
+
+/* 20. Checkbox check — see .mi-checkbox in motion.css (fill + path draw + press) */
+
+/* Reduced motion: keep state changes, drop movement, blur and particles */
+@media (prefers-reduced-motion: reduce) {
+  .mi-tilt { transform: none !important; }
+  .mi-num > span.is-new, .mi-swap > .is-in, .mi-swap > .is-out, .mi-dissolve > span, .mi-text-reveal.is-visible .w, .mi-load.is-loaded > .mi-load__content > * { animation-name: mi-fade-only; animation-duration: 160ms; animation-delay: 0ms; }
+  .mi-swap > .is-out { animation-name: mi-fade-out-only; }
+  @keyframes mi-fade-only { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes mi-fade-out-only { to { opacity: 0; } }
+  .mi-goo__item, .mi-avatars > *, .mi-stack > *, .mi-learn .shaft, .mi-learn .head { transition-duration: 1ms !important; }
+  .mi-success.is-on { animation: none; }
+  .mi-shimmer-text { animation: none; color: var(--c); }
+  .mi-skeleton-organic::before, .mi-skeleton-organic::after { animation: none; }
+  .mi-morph__panel { transition-duration: 1ms !important; }
+}

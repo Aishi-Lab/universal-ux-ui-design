@@ -7,6 +7,8 @@ Checks (see references/micro-interactions.md §6):
   no-reduced-motion, ungated-hover-motion, infinite-non-loader, keyframes-on-toast,
   bounce-everywhere, will-change-permanent, motion-old-import
 Exit code 1 if any error-level finding (for CI).
+Signature/rare-moment files can declare `/* motion-lint: tier=signature */` (duration limit 650ms).
+Silence one deliberate finding by putting `/* motion-lint-allow <rule> */` inside that CSS rule.
 """
 import json
 import os
@@ -54,7 +56,13 @@ def lint(path):
     text = open(path, encoding="utf-8", errors="ignore").read()
     out = []
 
+    tier_sig = "motion-lint: tier=signature" in text
+    limit = 650 if tier_sig else 300
+
     def add(level, rule, pos, msg):
+        ctx = context(text, pos, 600) + text[pos:pos + 300].split("}")[0]
+        if f"motion-lint-allow {rule}" in ctx:
+            return
         out.append({"file": path, "line": line_of(text, pos), "level": level, "rule": rule, "msg": msg})
 
     for m in re.finditer(r"transition(?:-property)?\s*:\s*all\b|transition-all\b|transition:\s*['\"]?all", text):
@@ -69,16 +77,16 @@ def lint(path):
         for d in re.findall(r"(\d*\.?\d+m?s)\b", m.group(1)):
             v = ms(d)
             ctx = context(text, m.start()) + m.group(0)
-            if v and v > 300 and not LOADER_HINT.search(ctx):
+            if v and v > limit and not LOADER_HINT.search(ctx):
                 if not OVERLAY_HINT.search(ctx):
-                    add("warn", "long-duration", m.start(), f"{d} on UI; keep ≤300ms unless it is a modal/sheet/toast/page.")
+                    add("warn", "long-duration", m.start(), f"{d} on UI; keep ≤{limit}ms unless it is a modal/sheet/toast/page.")
                 break
     for m in re.finditer(r"duration:\s*(\d*\.?\d+)\b", text):
         v = float(m.group(1))
         v = v * 1000 if v < 10 else v
         ctx = text[max(0, m.start() - 400):m.start()]
-        if v > 300 and not OVERLAY_HINT.search(ctx) and not LOADER_HINT.search(ctx) and "spring" not in text[m.start() - 60:m.start()]:
-            add("info", "long-duration", m.start(), f"{v:.0f}ms (JS); keep UI ≤300ms unless it is an overlay/page.")
+        if v > limit and not OVERLAY_HINT.search(ctx) and not LOADER_HINT.search(ctx) and "spring" not in text[m.start() - 60:m.start()] and not re.search(r"confetti|burst|particle", ctx, re.I):
+            add("info", "long-duration", m.start(), f"{v:.0f}ms (JS); keep UI ≤{limit}ms unless it is an overlay/page.")
     for m in re.finditer(r"transition(?:-property)?\s*:\s*([^;{}]+)", text):
         props = re.findall(r"(?:^|,)\s*(" + LAYOUT + r")\b", m.group(1))
         if props:

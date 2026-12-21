@@ -10,7 +10,7 @@
 
 ใช้ได้กับ Claude (แอปและ Claude Code), OpenAI Codex, Google Antigravity (`agy`), Gemini CLI, Cursor และ agent อื่นที่อ่าน `SKILL.md` หรือ `AGENTS.md` ฟอนต์เริ่มต้นคือ **Kanit** (ภาษาไทย / หัวเรื่อง) และ **Montserrat** (ภาษาอังกฤษ / ตัวเลข / UI)
 
-![tests](https://img.shields.io/badge/tests-181%20passing-1F6F5C) ![agents](https://img.shields.io/badge/agents-Claude%20%C2%B7%20Codex%20%C2%B7%20Antigravity%20%C2%B7%20Gemini%20%C2%B7%20Cursor-555555)
+![tests](https://img.shields.io/badge/tests-315%20passing-1F6F5C) ![agents](https://img.shields.io/badge/agents-Claude%20%C2%B7%20Codex%20%C2%B7%20Antigravity%20%C2%B7%20Gemini%20%C2%B7%20Cursor-555555)
 
 ---
 
@@ -20,6 +20,7 @@
 - **Redesign**: ดึงดีไซน์จากเว็บเดิม → ตรวจหาจุดที่ดูเป็น AI → ออกแบบใหม่ → เทียบคะแนนก่อน/หลัง
 - **ใช้เว็บที่ชอบเป็นแรงบันดาลใจ**: ใส่ลิงก์ → ได้ moodboard → แปลงเป็นชุดสีของตัวเอง (ไม่ลอก)
 - **เรียนรู้จากเว็บมืออาชีพ**: เรียนรู้มาแล้วจาก **144 เว็บ** (ผลอยู่ใน `references/learned/`) และขยายได้ถึง 1,000+ เว็บ แล้วสรุปเป็นค่ากลางจริง (สเกลตัวอักษร ระยะบรรทัด มุมโค้ง สี) แยกตามประเภท ใช้เป็นจุดเริ่มต้นของ design system
+- **20 micro-interaction เด่น**: 3D tilt, ตัวเลขเด้งเปลี่ยน, สลับข้อความตามสถานะ, พลุกระดาษ, ปุ่มบวกแบบ gooey, สลับไอคอน, เครื่องหมายสำเร็จ, กลุ่มอวาตาร์, กองการ์ด, สั่นเมื่อผิด, ล้างช่องกรอกแบบสลาย, skeleton แล้วเผยเนื้อหา, เผยข้อความทีละคำ, ข้อความเรืองแสงตอนโหลด, shimmer แบบธรรมชาติ, ปุ่มขยายเป็นเมนู, toast, ปุ่มถูกใจ, ลิงก์ดูเพิ่มเติม, checkbox มีทั้งแบบ CSS/JS และ React พร้อม demo และการทดสอบ
 - **Micro-interaction ละเอียด**: ระบบ motion ครบชุด มี token, catalog 50 แบบพร้อมสเปกเวลาและ easing, ไลบรารี CSS/JS พร้อมใช้, preset และตัวอย่างสำหรับ React + Motion, ไอคอนเคลื่อนไหว, prompt สำหรับงาน motion และ linter ตรวจ animation
 - **ตรวจงาน**: ให้คะแนน AI-look 0–100, ตรวจ contrast, ถ่ายจอ 4 ขนาด, ตรวจตัวอักษรไทยโดนตัด, สแกน WCAG
 
@@ -119,6 +120,35 @@ python3 visual_qa.py https://my-site.com -o qa
 python3 compare_designs.py old-site/ new-site/ --md compare.md
 ```
 
+## Micro-interaction เด่น 20 แบบ
+
+เปิด `assets/motion/signature-demo.html` เพื่อลองเล่นได้ สเปก, ควรใช้ตอนไหน และตัวไหนใช้ใน UI ทั่วไปได้อย่างปลอดภัย อยู่ใน `references/micro-interactions.md` หัวข้อ §3b
+
+| # | Interaction | # | Interaction |
+|---|---|---|---|
+| 1 | 3D tilt | 11 | ล้างช่องกรอกแบบสลาย |
+| 2 | ตัวเลขเด้งเปลี่ยน | 12 | Skeleton แล้วเผยเนื้อหา |
+| 3 | สลับข้อความตามสถานะ | 13 | เผยข้อความทีละคำ |
+| 4 | พลุกระดาษ | 14 | ข้อความเรืองแสงตอนโหลด |
+| 5 | ปุ่มบวกแบบ gooey | 15 | Shimmer แบบธรรมชาติ |
+| 6 | สลับไอคอน | 16 | ปุ่มขยายเป็นเมนู |
+| 7 | เครื่องหมายสำเร็จ | 17 | Toast เปิด/ปิด |
+| 8 | กลุ่มอวาตาร์ | 18 | ปุ่มถูกใจ |
+| 9 | กองการ์ด | 19 | ลิงก์ดูเพิ่มเติม |
+| 10 | สั่นเมื่อผิด | 20 | Checkbox |
+
+```html
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/motion/signature.css">
+<script src="assets/motion/motion.js"></script>
+<script src="assets/motion/signature.js"></script>
+<script>
+  MI.sig.number(document.querySelector('#total'), 12899);  // ตัวเลขเด้งเปลี่ยน
+  MI.sig.swap(document.querySelector('#save-label'), 'บันทึกแล้ว'); // สลับข้อความ
+  MI.sig.morph(document.querySelector('.mi-morph'));         // ปุ่มขยายเป็นเมนู
+</script>
+```
+
 ## เอกสารอ้างอิง (references/)
 
 | ไฟล์ | เนื้อหา |
@@ -144,6 +174,9 @@ python3 compare_designs.py old-site/ new-site/ --md compare.md
 | `react/AnimatedIcon.tsx` | template ไอคอนเคลื่อนไหว (กระดิ่ง ลูกศร เครื่องหมายถูก) |
 | `react/examples.tsx` | ปุ่ม, แท็บแบบ `layoutId`, dropdown, modal, bottom sheet ลากปิดได้, toast, รายการที่สลับลำดับได้ |
 | `demo.html` | หน้าตัวอย่างที่กดลองได้ทุกแบบ |
+| `signature.css` + `signature.js` | micro-interaction เด่น 20 แบบ (`MI.sig.*`) |
+| `react/signature.tsx` | เวอร์ชัน React: `TiltCard`, `NumberPop`, `TextSwap`, `IconSwap`, `SuccessCheck`, `TextReveal`, `MorphMenu`, `LikeButton` |
+| `signature-demo.html` | หน้ารวมทั้ง 20 แบบ มีเลขกำกับ กดลองได้ |
 
 ## การทดสอบ
 
@@ -156,8 +189,9 @@ bash tests/run_all.sh
 | ชุดทดสอบ | จำนวน | ครอบคลุม |
 |---|---|---|
 | `tests/test_scripts.sh` | 40 | สคริปต์ Python ทุกตัว (ใช้ไฟล์ตัวอย่าง), `install.sh` (global, project, `--copy`, ถอนการติดตั้ง ใน home จำลอง), ไฟล์ integrations, frontmatter ของ `SKILL.md`, ไฟล์ทุกตัวที่เอกสารอ้างถึง |
-| `tests/test_motion_components.py` | 89 | micro-interaction แบบ CSS/JS ทุกตัว กดทดสอบจริงใน Chromium (สถานะ, ค่า style, จังหวะเวลา) รัน 2 รอบ: ปกติ และ reduced motion พร้อมเช็กล้นจอบนมือถือ |
-| `tests/test_react_components.py` | 52 | ตรวจ TypeScript แบบ strict, bundle ด้วย esbuild แล้วเรนเดอร์และกดทดสอบคอมโพเนนต์ React + Motion ทุกตัวใน Chromium (รวมการลากปิด) ทั้งแบบปกติและ reduced motion |
+| `tests/test_motion_components.py` | 91 | micro-interaction แบบ CSS/JS ทุกตัว กดทดสอบจริงใน Chromium (สถานะ, ค่า style, จังหวะเวลา) รัน 2 รอบ: ปกติ และ reduced motion พร้อมเช็กล้นจอบนมือถือ |
+| `tests/test_signature_components.py` | 112 | micro-interaction เด่นทั้ง 20 แบบ กดทดสอบใน Chromium ทั้งแบบปกติและ reduced motion (การเคลื่อนไหวหยุด แต่สถานะยังเปลี่ยน) และเช็กบนจอสัมผัส |
+| `tests/test_react_components.py` | 72 | ตรวจ TypeScript แบบ strict, bundle ด้วย esbuild แล้วเรนเดอร์และกดทดสอบคอมโพเนนต์ React + Motion ทุกตัว (รวมตัวเด่น) ใน Chromium ทั้งแบบปกติและ reduced motion |
 
 ชุดทดสอบ React จะติดตั้ง dependency สำหรับทดสอบลงใน `tests/react/` เองในการรันครั้งแรก (ต้องใช้ Node 18 ขึ้นไป)
 

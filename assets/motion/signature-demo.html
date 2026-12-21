@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 signature micro-interactions · Universal UX/UI Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="signature.css">
+<style>
+  :root { --color-bg:#F4F2EC; --color-surface:#FFFFFF; --color-text:#1B1D20; --color-muted:#5B6168; --color-accent:#1F6F5C; --color-border:#D9D6CC; --color-danger:#B3261E; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--color-bg); color:var(--color-text); font:400 16px/1.75 'Kanit','Montserrat',system-ui,sans-serif; }
+  header { padding:56px 40px 28px; display:flex; align-items:end; justify-content:space-between; gap:24px; flex-wrap:wrap; border-bottom:2px solid var(--color-text); }
+  header small { font:600 11px 'Montserrat',sans-serif; letter-spacing:.1em; text-transform:uppercase; color:var(--color-muted); }
+  h1 { font:600 clamp(36px,6vw,76px)/1.1 'Kanit',sans-serif; margin:6px 0 0; }
+  main { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); }
+  section { padding:24px 32px 32px; border-right:1px solid var(--color-border); border-bottom:1px solid var(--color-border); min-height:230px; position:relative; }
+  .n { font:700 13px 'Montserrat',sans-serif; color:var(--color-accent); }
+  h2 { font:500 19px/1.3 'Kanit',sans-serif; margin:2px 0 2px; }
+  .spec { font:500 11.5px/1.5 'Montserrat',sans-serif; color:var(--color-muted); margin:0 0 18px; }
+  .row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .btn { height:44px; padding:0 18px; border:0; border-radius:8px; background:var(--color-accent); color:#fff; font:500 15px 'Kanit','Montserrat',sans-serif; cursor:pointer; }
+  .btn.ghost { background:var(--color-surface); color:var(--color-text); border:1px solid var(--color-border); }
+  .field { width:100%; height:46px; border:1px solid var(--color-border); border-radius:8px; padding:0 12px; font:inherit; background:var(--color-surface); }
+  .tilt-card { width:220px; height:130px; border-radius:14px; background:linear-gradient(135deg,#1F6F5C,#0F3D33); color:#fff; padding:16px; font:600 15px 'Montserrat',sans-serif; display:flex; flex-direction:column; justify-content:space-between; }
+  .bignum { font:700 44px 'Montserrat',sans-serif; }
+  .card { width:200px; height:110px; border-radius:12px; border:1px solid var(--color-border); background:var(--color-surface); padding:14px; font-size:14px; box-shadow:0 6px 18px -10px rgb(20 20 20 / .25); }
+  .card:nth-child(2) { background:#F7EFE3; } .card:nth-child(3) { background:#E7F0EC; }
+  .sk { height:12px; margin:8px 0; }
+  .mi-load__content p { margin:0; }
+  .mi-load__content .ava { width:36px; height:36px; border-radius:50%; background:#C8551B; }
+  .mi-morph__panel button { display:block; width:100%; text-align:left; border:0; background:none; padding:8px 12px; border-radius:6px; font:inherit; cursor:pointer; }
+  .mi-morph__panel button:hover { background:#F0EEE7; }
+  .like { position:relative; background:var(--color-surface); border:1px solid var(--color-border); border-radius:999px; height:44px; padding:0 16px; display:inline-flex; gap:8px; align-items:center; cursor:pointer; font:inherit; }
+  .like svg { width:20px; height:20px; }
+  .err { color:var(--color-danger); font-size:14px; margin:6px 0 0; }
+  .input-wrap { position:relative; }
+  .clear { position:absolute; right:6px; top:6px; height:34px; width:34px; border:0; border-radius:6px; background:#EEECE6; cursor:pointer; }
+  .goo-wrap { height:250px; display:flex; align-items:end; padding-left:4px; }
+</style>
+</head>
+<body>
+<header>
+  <div><small>Universal UX/UI Design · signature.css + signature.js</small><h1>20 micro-interactions</h1></div>
+</header>
+<main>
+  <section id="s1"><div class="n">01</div><h2>3D tilt</h2><p class="spec">±8° follows pointer · glare · 80ms track / 400ms settle · fine pointers only</p>
+    <div class="tilt-card mi-tilt" id="tilt"><span>Aishi Card</span><span>•••• 4417</span></div></section>
+
+  <section id="s2"><div class="n">02</div><h2>Number pop-in</h2><p class="spec">only changed digits roll in · 380ms · 30ms right-to-left</p>
+    <div class="bignum" id="num"></div><button class="btn ghost mi-press" id="numBtn">+ ยอดขายใหม่</button></section>
+
+  <section id="s3"><div class="n">03</div><h2>Text state swaps</h2><p class="spec">old label up + blur 200ms · new label up 260ms · width eases</p>
+    <button class="btn mi-press" id="swapBtn"><span class="mi-swap" id="swap"><span>บันทึก</span></span></button></section>
+
+  <section id="s4"><div class="n">04</div><h2>Confetti burst</h2><p class="spec">28 pieces · arc + gravity · 1.1–1.6s · rare moments only</p>
+    <button class="btn mi-press" id="confBtn">ชำระเงินสำเร็จ</button></section>
+
+  <section id="s5"><div class="n">05</div><h2>Gooey plus reveal</h2><p class="spec">SVG goo filter · items 420ms stagger 40ms · plus turns 45°</p>
+    <div class="goo-wrap"><div class="mi-goo" id="goo"><button class="mi-goo__item" aria-label="รูปภาพ">▣</button><button class="mi-goo__item" aria-label="ไฟล์">▤</button><button class="mi-goo__item" aria-label="ลิงก์">⌁</button><button class="mi-goo__toggle" aria-label="เพิ่ม"><span>+</span></button></div></div></section>
+
+  <section id="s6"><div class="n">06</div><h2>Icon swap</h2><p class="spec">cross-fade + scale .5→1 + −45° + blur · 260ms</p>
+    <button class="btn ghost mi-press" id="iconBtn" aria-label="คัดลอก"><span class="mi-icon-swap" id="iconSwap" data-state="a">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+    </span></button></section>
+
+  <section id="s7"><div class="n">07</div><h2>Success check</h2><p class="spec">circle 380ms → tick 240ms → settle 1.06</p>
+    <div class="row"><svg class="mi-success" id="success" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="28" r="24"/><path d="M17 29l7 7 15-16"/></svg><button class="btn ghost mi-press" id="succBtn">ยืนยัน</button></div></section>
+
+  <section id="s8"><div class="n">08</div><h2>Avatar group hover</h2><p class="spec">stack spreads 8px each · hovered lifts 4px · name tooltip</p>
+    <div class="mi-avatars" id="avatars"><span style="background:#1F6F5C" data-name="มายา">ม</span><span style="background:#C8551B" data-name="ต้น">ต</span><span style="background:#2E5BFF" data-name="Kenji">K</span><span style="background:#8C6A3C" data-name="ฝน">ฝ</span><span style="background:#3E7C59" data-name="+5">+5</span></div></section>
+
+  <section id="s9"><div class="n">09</div><h2>Card stack hover</h2><p class="spec">fan out 18px / −14px / 4° per card · 320ms</p>
+    <div class="mi-stack" id="stack" tabindex="0"><div class="card">ใบเสร็จ #A1042</div><div class="card">ใบเสร็จ #A1041</div><div class="card">ใบเสร็จ #A1040</div></div></section>
+
+  <section id="s10"><div class="n">10</div><h2>Error state shake</h2><p class="spec">±4px × 3 · 260ms once · red ring · message</p>
+    <input class="field mi-input" id="errInput" placeholder="รหัสส่วนลด" value="SALE2025"><p class="err" id="errMsg" hidden></p><button class="btn ghost mi-press" id="errBtn" style="margin-top:8px">ใช้โค้ด</button></section>
+
+  <section id="s11"><div class="n">11</div><h2>Input clear with dissolve</h2><p class="spec">letters drift up + blur · 420ms · 18ms each</p>
+    <div class="input-wrap"><input class="field mi-input" id="dissolveInput" value="ร้านกาแฟใกล้ฉัน"><button class="clear mi-press" id="clearBtn" aria-label="ล้าง">×</button></div></section>
+
+  <section id="s12"><div class="n">12</div><h2>Skeleton loader and reveal</h2><p class="spec">skeleton out 200ms · content unblurs 360ms · stagger 50ms</p>
+    <div class="mi-load" id="load" aria-busy="true">
+      <div class="mi-load__skeleton"><div class="mi-skeleton sk" style="width:36px;height:36px;border-radius:50%"></div><div class="mi-skeleton sk" style="width:80%"></div><div class="mi-skeleton sk" style="width:60%"></div></div>
+      <div class="mi-load__content"><div class="ava"></div><p>คุณนภา สั่งกาแฟ 2 แก้ว</p><p style="color:var(--color-muted)">5 นาทีที่แล้ว</p></div>
+    </div><button class="btn ghost mi-press" id="loadBtn" style="margin-top:10px">โหลดใหม่</button></section>
+
+  <section id="s13"><div class="n">13</div><h2>Text reveal</h2><p class="spec">words from blur 8px + 35% · 520ms · 35ms stagger</p>
+    <p id="reveal" style="font:500 22px/1.4 'Kanit',sans-serif;margin:0">Design that feels considered, not generated.</p><button class="btn ghost mi-press" id="revealBtn" style="margin-top:10px">เล่นใหม่</button></section>
+
+  <section id="s14"><div class="n">14</div><h2>Shimmer text</h2><p class="spec">light sweep 1.6s · only while working</p>
+    <p class="mi-shimmer-text" style="font:500 20px 'Kanit',sans-serif;margin:0" role="status">กำลังวิเคราะห์ข้อมูล…</p></section>
+
+  <section id="s15"><div class="n">15</div><h2>Organic shimmer</h2><p class="spec">two soft lights drifting 3.2s / 4.4s · alternate</p>
+    <div class="mi-skeleton-organic" style="height:96px"></div></section>
+
+  <section id="s16"><div class="n">16</div><h2>Dropdown menu morph</h2><p class="spec">button grows into the menu · clip-path 320ms · items 30ms</p>
+    <div class="mi-morph" id="morph"><button class="btn ghost">จัดเรียง ▾</button><div class="mi-morph__panel" role="menu"><button role="menuitem">ล่าสุด</button><button role="menuitem">ราคาต่ำ → สูง</button><button role="menuitem">ยอดนิยม</button></div></div></section>
+
+  <section id="s17"><div class="n">17</div><h2>Toast open/close</h2><p class="spec">in from bottom 280ms · out 180ms · pause on hover</p>
+    <button class="btn mi-press" id="toastBtn">บันทึกฉบับร่าง</button></section>
+
+  <section id="s18"><div class="n">18</div><h2>Like button</h2><p class="spec">pop 1.25 · 8 particles 420ms · colour</p>
+    <button class="like mi-like mi-press" id="like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.4-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg><span>ถูกใจ</span></button></section>
+
+  <section id="s19"><div class="n">19</div><h2>Learn more hover</h2><p class="spec">shaft scaleX 0→1 · head +4px · 220ms</p>
+    <a href="#" class="mi-learn mi-focus" id="learn">ดูรายละเอียด <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="shaft" d="M4 9h10"/><path class="head" d="M9 4l5 5-5 5"/></svg></a></section>
+
+  <section id="s20"><div class="n">20</div><h2>Checkbox check</h2><p class="spec">fill 120ms · tick draw 160ms · press .92</p>
+    <label class="mi-checkbox"><input type="checkbox" id="chk"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 6.8"/></svg> ยอมรับเงื่อนไข</label></section>
+</main>
+<script src="motion.js"></script>
+<script src="signature.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  MI.sig.tilt($('tilt'));
+  let total = 12840; MI.sig.number($('num'), total);
+  $('numBtn').onclick = () => { total += Math.floor(Math.random() * 900 + 60); MI.sig.number($('num'), total); };
+  const labels = ['บันทึก', 'กำลังบันทึก…', 'บันทึกแล้ว']; let li = 0;
+  $('swapBtn').onclick = () => { li = (li + 1) % 3; MI.sig.swap($('swap'), labels[li]); };
+  $('confBtn').onclick = (e) => MI.sig.confetti(e.currentTarget);
+  MI.sig.goo($('goo'));
+  $('iconBtn').onclick = () => { MI.sig.iconSwap($('iconSwap'), 'b'); setTimeout(() => MI.sig.iconSwap($('iconSwap'), 'a'), 1500); };
+  $('succBtn').onclick = () => MI.sig.success($('success'));
+  MI.sig.index($('avatars')); MI.sig.index($('stack'));
+  $('errBtn').onclick = () => MI.sig.error($('errInput'), 'โค้ดนี้หมดอายุแล้ว', $('errMsg'));
+  $('clearBtn').onclick = () => MI.sig.clearDissolve($('dissolveInput'));
+  setTimeout(() => MI.sig.loaded($('load')), 1400);
+  $('loadBtn').onclick = () => { $('load').classList.remove('is-loaded'); setTimeout(() => MI.sig.loaded($('load')), 1200); };
+  MI.sig.textReveal($('reveal'));
+  $('revealBtn').onclick = () => { const r = $('reveal'); r.classList.remove('is-visible'); r.offsetWidth; r.classList.add('is-visible'); };
+  MI.sig.morph($('morph'));
+  $('toastBtn').onclick = () => { MI.toast('บันทึกฉบับร่างแล้ว', { action: { label: 'เลิกทำ', onClick() {} } }); };
+  $('like').onclick = (e) => { const b = e.currentTarget; const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); if (on) MI.sig.likeBurst(b); };
+</script>
+</body>
+</html>

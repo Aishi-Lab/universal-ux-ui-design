@@ -29,7 +29,7 @@ RULES = [
      "Heavy pure-black shadow; tint shadows with the background hue"),
     ("pure-bw", 4, r"color:\s*(#000000|#000)\b|background(-color)?:\s*(#ffffff|#fff)\b[^;]*;[^}]*color:\s*#000",
      "Pure #000 on #fff; use tinted neutrals"),
-    ("bounce-easing", 4, r"cubic-bezier\([^)]*-\d|animate-bounce|\bbounce\b|elastic",
+    ("bounce-easing", 4, r"cubic-bezier\([^)]*-\d|animate-bounce|\bbounce\b(?!\s*:)|\belastic\b",
      "Bouncy/elastic easing"),
     ("emoji-icon", 5, "[\U0001F300-\U0001FAFF☀-➿]",
      "Emoji used as icon/decoration"),
@@ -93,6 +93,15 @@ def files(paths):
                         yield os.path.join(root, f)
 
 
+def strip_comments(text):
+    """Blank out CSS/JS/HTML comments (keep newlines so line numbers stay right)."""
+    blank = lambda m: re.sub(r"[^\n]", " ", m.group(0))
+    text = re.sub(r"/\*.*?\*/", blank, text, flags=re.S)
+    text = re.sub(r"<!--.*?-->", blank, text, flags=re.S)
+    text = re.sub(r"(?m)(^|[^:\\'\"])//[^\n]*", lambda m: m.group(1) + " " * (len(m.group(0)) - len(m.group(1))), text)
+    return text
+
+
 def main():
     if len(sys.argv) < 2:
         print(__doc__)
@@ -104,11 +113,13 @@ def main():
     for path in files(sys.argv[1:]):
         n += 1
         try:
-            text = open(path, encoding="utf-8", errors="ignore").read()
+            text = strip_comments(open(path, encoding="utf-8", errors="ignore").read())
         except OSError:
             continue
         for rid, w, pat, msg in RULES:
             for m in re.finditer(pat, text, re.IGNORECASE):
+                if rid == "gradient-text" and re.search(r"shimmer|loading|skeleton", text[max(0, m.start() - 300):m.start()], re.I):
+                    continue
                 line = text.count("\n", 0, m.start()) + 1
                 hits[rid] = hits.get(rid, 0) + 1
                 findings.append((path, line, rid, msg, m.group(0)[:50]))

@@ -149,6 +149,35 @@ def run(pg, reduced):
     except Exception as e:
         check('Icons' + ' (crashed)' + tag, False, str(e).splitlines()[0][:200])
 
+    try:  # Signature components
+        pg.locator("#sig").scroll_into_view_if_needed()
+        box = pg.locator(".tiltc").bounding_box()
+        pg.mouse.move(box["x"] + box["width"] - 5, box["y"] + 5); pg.wait_for_timeout(400)
+        tt = js("getComputedStyle(document.querySelector('.tiltc')).transform")
+        check("sig TiltCard rotates toward pointer" + tag, (tt not in ("none", "matrix(1, 0, 0, 1, 0, 0)")) != reduced, tt)
+        pg.click("#numBtn"); pg.wait_for_timeout(600)
+        check("sig NumberPop value + label" + tag, js("document.querySelector('#num > span').getAttribute('aria-label')") == "12,847")
+        check("sig NumberPop renders digits" + tag, js("[...document.querySelectorAll('#num [data-digit]')].map(d => d.textContent).join('')") == "12,847")
+        pg.click("#swapBtn"); pg.wait_for_timeout(500)
+        check("sig TextSwap swaps label" + tag, js("[...document.querySelectorAll('#swapBtn [data-swap-text]')].map(x => x.textContent).join('|')") == "กำลังบันทึก…")
+        pg.click("#iconBtn"); pg.wait_for_timeout(450)
+        check("sig IconSwap shows B only" + tag, js("[...document.querySelectorAll('#iconBtn [data-icon]')].map(x => x.dataset.icon).join('')") == "b")
+        pg.click("#doneBtn"); pg.wait_for_timeout(900)
+        dash = js("getComputedStyle(document.querySelector('[data-testid=success] circle')).strokeDasharray")
+        check("sig SuccessCheck draws" + tag, js("document.querySelector('[data-testid=success]').getAttribute('aria-label')") == "สำเร็จ" and dash.startswith("1px"), dash)
+        pg.locator("#reveal").scroll_into_view_if_needed(); pg.wait_for_timeout(1000)
+        ops = js("[...document.querySelectorAll('#reveal [data-word]')].map(w => getComputedStyle(w).opacity)")
+        check("sig TextReveal words visible" + tag, len(ops) == 4 and all(float(o) > 0.95 for o in ops), str(ops))
+        pg.click("#morph button"); pg.wait_for_timeout(500)
+        check("sig MorphMenu opens as menu" + tag, js("!!document.querySelector('#morph [role=menu]')") and js("document.querySelectorAll('#morph [role=menuitem]').length") == 2)
+        pg.click("#morph [role=menuitem] >> nth=1"); pg.wait_for_timeout(500)
+        check("sig MorphMenu selects + closes" + tag, js("document.getElementById('picked').textContent") == "ยอดนิยม" and not js("!!document.querySelector('#morph [role=menu]')"))
+        pg.click("#like button"); pg.wait_for_timeout(80)
+        n = js("document.querySelectorAll('#like [data-particle]').length")
+        check("sig LikeButton pressed + particles" + tag, js("document.querySelector('#like button').getAttribute('aria-pressed')") == "true" and ((n == 8) != reduced), str(n))
+    except Exception as e:
+        check("sig components (crashed)" + tag, False, str(e).splitlines()[0][:200])
+
 
 def report():
     w = max(len(n) for n, _, _ in results)

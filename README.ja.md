@@ -10,7 +10,7 @@
 
 Claude(アプリ / Claude Code)、OpenAI Codex、Google Antigravity(`agy`)、Gemini CLI、Cursor など、`SKILL.md` や `AGENTS.md` を読むエージェントで動作します。標準フォントは **Kanit**(タイ語・見出し)と **Montserrat**(欧文・UI・数字)です。
 
-![tests](https://img.shields.io/badge/tests-181%20passing-1F6F5C) ![agents](https://img.shields.io/badge/agents-Claude%20%C2%B7%20Codex%20%C2%B7%20Antigravity%20%C2%B7%20Gemini%20%C2%B7%20Cursor-555555)
+![tests](https://img.shields.io/badge/tests-315%20passing-1F6F5C) ![agents](https://img.shields.io/badge/agents-Claude%20%C2%B7%20Codex%20%C2%B7%20Antigravity%20%C2%B7%20Gemini%20%C2%B7%20Cursor-555555)
 
 ---
 
@@ -20,6 +20,7 @@ Claude(アプリ / Claude Code)、OpenAI Codex、Google Antigravity(`agy`)、Gem
 - **リデザイン**:既存サイトのデザインを抽出 → 「AI っぽさ」を採点 → リデザイン → 前後のスコアを比較。
 - **好きなサイトから学ぶ**:リンクを渡す → ムードボードを作成 → 自分だけの配色に変換(コピーはしません)。
 - **プロのサイトから学ぶ**:**144 のプロフェッショナルなサイト**から学習済み(`references/learned/`)。1,000 サイト以上に拡張可能。文字サイズの比率、行間、角丸、色の実測中央値をカテゴリ別にまとめています。
+- **20 のシグネチャーインタラクション**:3D チルト、数字のポップイン、テキストの状態切り替え、紙吹雪、Gooey なプラス展開、アイコン切り替え、成功チェック、アバターグループのホバー、カードスタックのホバー、エラー時のシェイク、入力クリア時のディゾルブ、スケルトンからの表示、テキストリビール、シマーテキスト、オーガニックシマー、ドロップダウンのモーフ、トーストの開閉、いいねボタン、「詳しく見る」ホバー、チェックボックス。CSS/JS 版と React 版、デモとテスト付き。
 - **細かいマイクロインタラクション**:トークン、時間とイージングを明記した 50 種のカタログ、すぐ使える CSS/JS ライブラリ、React + Motion のプリセットと実装例、アニメーションアイコン、モーション用プロンプト、モーション専用リンターを含む一式。
 - **レビュー**:AI っぽさスコア 0〜100、WCAG コントラスト、4 つの画面幅でのスクリーンショット、タイ語の文字切れ検出、axe-core によるアクセシビリティ診断。
 
@@ -129,8 +130,40 @@ python3 compare_designs.py old-site/ new-site/ --md compare.md
 | `react/AnimatedIcon.tsx` | アニメーションアイコンのテンプレート(ベル、矢印、チェック) |
 | `react/examples.tsx` | ボタン、`layoutId` のタブ、ドロップダウン、モーダル、ドラッグで閉じるボトムシート、トーストスタック、並べ替えできるリスト |
 | `demo.html` | 全インタラクションをクリックして試せるページ |
+| `signature.css` + `signature.js` | 20 のシグネチャーインタラクション(`MI.sig.*`) |
+| `react/signature.tsx` | React 版:`TiltCard`、`NumberPop`、`TextSwap`、`IconSwap`、`SuccessCheck`、`TextReveal`、`MorphMenu`、`LikeButton` |
+| `signature-demo.html` | 20 種すべてを番号付きでブラウザで試せるページ |
 
 ルールは `references/micro-interactions.md` にあります:使用頻度による判定(高頻度やキーボード操作はアニメーションなし)、目的の明確化、最も軽い手段の選択、トークン、アクセシビリティ、レビュー用チェックリスト。
+
+## 20 のシグネチャーインタラクション
+
+`assets/motion/signature-demo.html` を開くと試せます。仕様、使いどころ、日常のプロダクト UI で安全に使えるものは `references/micro-interactions.md` §3b にあります。
+
+| # | インタラクション | # | インタラクション |
+|---|---|---|---|
+| 1 | 3D チルト | 11 | 入力クリア時のディゾルブ |
+| 2 | 数字のポップイン | 12 | スケルトンからの表示 |
+| 3 | テキストの状態切り替え | 13 | テキストリビール |
+| 4 | 紙吹雪 | 14 | シマーテキスト |
+| 5 | Gooey なプラス展開 | 15 | オーガニックシマー |
+| 6 | アイコン切り替え | 16 | ドロップダウンのモーフ |
+| 7 | 成功チェック | 17 | トーストの開閉 |
+| 8 | アバターグループのホバー | 18 | いいねボタン |
+| 9 | カードスタックのホバー | 19 | 「詳しく見る」ホバー |
+| 10 | エラー時のシェイク | 20 | チェックボックス |
+
+```html
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/motion/signature.css">
+<script src="assets/motion/motion.js"></script>
+<script src="assets/motion/signature.js"></script>
+<script>
+  MI.sig.number(document.querySelector('#total'), 12899);    // 数字のポップイン
+  MI.sig.swap(document.querySelector('#save-label'), '保存しました'); // テキスト切り替え
+  MI.sig.morph(document.querySelector('.mi-morph'));           // ドロップダウンのモーフ
+</script>
+```
 
 ## リファレンス(`references/`)
 
@@ -168,8 +201,9 @@ bash tests/run_all.sh
 | テスト | 件数 | 対象 |
 |---|---|---|
 | `tests/test_scripts.sh` | 40 | すべての Python ツール(フィクスチャ使用)、`install.sh`(グローバル、プロジェクト、`--copy`、アンインストールを隔離した HOME で検証)、連携ファイル、`SKILL.md` のフロントマター、ドキュメントが参照する全ファイル |
-| `tests/test_motion_components.py` | 89 | CSS/JS の各マイクロインタラクションを Chromium で実際に操作(状態、計算済みスタイル、タイミング)。通常と reduced motion の 2 回実行、モバイルのはみ出しも確認 |
-| `tests/test_react_components.py` | 52 | TypeScript の strict チェック、esbuild バンドル後、React + Motion の全コンポーネントを Chromium で描画・操作(ドラッグで閉じる操作を含む)。通常と reduced motion |
+| `tests/test_motion_components.py` | 91 | CSS/JS の各マイクロインタラクションを Chromium で実際に操作(状態、計算済みスタイル、タイミング)。通常と reduced motion の 2 回実行、モバイルのはみ出しも確認 |
+| `tests/test_signature_components.py` | 112 | 20 のシグネチャーインタラクションを Chromium で操作。通常と reduced motion(動きは止め、状態変化は維持)、タッチ環境も確認 |
+| `tests/test_react_components.py` | 72 | TypeScript の strict チェック、esbuild バンドル後、React + Motion の全コンポーネント(シグネチャー含む)を Chromium で描画・操作。通常と reduced motion |
 
 React のテストは初回実行時に `tests/react/` に開発用依存をインストールします(Node 18 以上)。
 

@@ -119,10 +119,15 @@
       document.startViewTransition(update);
     },
 
-    /** Header gets .is-scrolled after 8px. */
+    /** Header gets .is-scrolled after `offset` px (IntersectionObserver on a sentinel, no scroll listener). */
     stickyHeader(header, offset = 8) {
-      const on = () => header.classList.toggle("is-scrolled", global.scrollY > offset);
-      on(); global.addEventListener("scroll", on, { passive: true });
+      const s = document.createElement("div");
+      s.setAttribute("aria-hidden", "true");
+      s.style.cssText = `position:absolute;top:${offset}px;left:0;width:1px;height:1px;pointer-events:none`;
+      document.body.prepend(s);
+      const io = new IntersectionObserver(([e]) => header.classList.toggle("is-scrolled", !e.isIntersecting));
+      io.observe(s);
+      return () => { io.disconnect(); s.remove(); };
     },
 
     /** Switch role=switch toggle (keyboard + click). */

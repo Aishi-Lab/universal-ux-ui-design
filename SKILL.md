@@ -28,7 +28,8 @@ One workflow for designing new interfaces, redesigning existing ones, and auditi
 - `references/animated-icons.md` — animated icon rules and motion vocabulary (Its Hover pattern).
 - `references/motion-prompts.md` — prompt templates for one micro-interaction (for any coding agent) and for short motion-graphics videos (Remotion / HyperFrames / HTML).
 - `assets/motion/motion.css` + `motion.js` — drop-in, framework-free micro-interaction library (tokens, buttons, inputs, checkbox/switch/radio, tabs, popover/tooltip/dialog/sheet via @starting-style, toasts, stagger, FLIP, accordion, skeleton, progress, scroll reveal, View Transitions). `assets/motion/demo.html` shows every one.
-- `assets/motion/react/` — Motion (`motion/react`) presets, animated icon template, recipes (button, tabs with layoutId, dropdown, modal, bottom sheet with drag, toast stack, animated list).
+- `assets/motion/signature.css` + `signature.js` — 20 signature interactions (3D tilt, number pop-in, text swap, confetti, gooey plus, icon swap, success check, avatar group, card stack, error shake, input dissolve, skeleton reveal, text reveal, shimmer text, organic shimmer, dropdown morph, toast, like burst, learn-more arrow, checkbox); catalog in `references/micro-interactions.md` §3b, demo in `assets/motion/signature-demo.html`.
+- `assets/motion/react/` — Motion (`motion/react`) presets, animated icon template, recipes (button, tabs with layoutId, dropdown, modal, bottom sheet with drag, toast stack, animated list) and `signature.tsx` (TiltCard, NumberPop, TextSwap, IconSwap, SuccessCheck, TextReveal, MorphMenu, LikeButton).
 - `scripts/motion_lint.py` — lints CSS/JSX/TSX/Vue/Svelte for motion mistakes (transition: all, scale(0), ease-in entrances, long durations, layout-property animation, missing reduced motion, ungated hover, endless loops); exit code 1 on errors for CI.
 - `tests/run_all.sh` — the skill's own test suite (scripts, installer, every CSS/JS and React component in Chromium). Run it after changing anything in this folder.
 - `scripts/design_data.py` — shared palettes, styles and color math used by the scripts.
@@ -119,8 +120,9 @@ Read `references/micro-interactions.md` before adding any motion. In order:
 4. **Spec from tokens:** use `assets/motion/motion.css` variables (or `react/presets.ts`): ease-out for entrances, ≤300 ms UI, exits ~70% of entrances, start scale ≥ .95, transform/opacity only, popovers from their trigger, stagger 40 ms capped at 300 ms.
 5. **Ship with it:** reduced-motion variant (opacity only), hover gated to fine pointers, interruptible (transitions/springs), keyboard parity.
 6. **Every interactive element needs its states designed:** hover, press, focus-visible, disabled, loading, success, error. Use the catalog's spec for each.
-7. **Icons:** animate only inside controls, once, mimicking the action (`references/animated-icons.md`).
-8. **Check:** `python3 scripts/motion_lint.py <files>` must report 0 errors; trigger each interaction rapidly and with reduced motion on.
+7. **Signature moments:** when a screen deserves one memorable interaction, pick from the 20 in `references/micro-interactions.md` §3b (one per screen; confetti and gooey reveal only for rare moments).
+8. **Icons:** animate only inside controls, once, mimicking the action (`references/animated-icons.md`).
+9. **Check:** `python3 scripts/motion_lint.py <files>` must report 0 errors; trigger each interaction rapidly and with reduced motion on.
 
 For a motion video or marketing animation, write the brief with `references/motion-prompts.md` §2.
 

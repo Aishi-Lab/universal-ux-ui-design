@@ -172,6 +172,35 @@ Each entry: **trigger → what moves → timing → notes**. Class names refer t
 ### Animated icons (Its Hover pattern)
 Icons move **on hover/focus of their control**, once, 300–600 ms, and return on leave. See `references/animated-icons.md` and `assets/motion/react/AnimatedIcon.tsx`.
 
+## 3b. Signature interactions (the 20)
+
+Twenty well-known "moment" interactions, built in `assets/motion/signature.css` + `signature.js` (`MI.sig.*`), React versions in `assets/motion/react/signature.tsx`, live in `assets/motion/signature-demo.html`. They belong to the **occasional** and **rare** tiers: use them where a moment deserves attention, never on controls used hundreds of times a day. Each keeps state changes under reduced motion and drops movement, blur and particles.
+
+| # | Interaction | Use it for | Spec | Code |
+|---|---|---|---|---|
+| 1 | 3D tilt | Feature/product cards, credit cards, hero media | ±8° from pointer position, glare follows, 80 ms tracking / 400 ms settle; fine pointers only, off on touch | `.mi-tilt` · `MI.sig.tilt()` · `<TiltCard>` |
+| 2 | Number pop-in | Counters, balances, stats that update | Only the changed digits roll up from 70% + blur 4 px → 0, 380 ms, 30 ms right-to-left; `aria-label` holds the value | `MI.sig.number()` · `<NumberPop>` |
+| 3 | Text state swaps | Button labels (Save → Saving… → Saved), status chips | Old text up −80% + blur, 200 ms ease-in; new text up from 80%, 260 ms ease-out; width eases to the new text | `.mi-swap` · `MI.sig.swap()` · `<TextSwap>` |
+| 4 | Confetti burst | First purchase, milestone, completed onboarding | 28 pieces, upward arc then gravity, 1.1–1.6 s, cleaned up after; rare tier only, none when reduced | `MI.sig.confetti()` |
+| 5 | Gooey plus reveal | Floating "create" button with 2–4 actions | SVG goo filter, items rise 56 px apart, 420 ms with 40 ms stagger, + turns 45°; items focusable only when open | `.mi-goo` · `MI.sig.goo()` |
+| 6 | Icon swap | Copy → check, play → pause, menu → close | Cross-fade + scale .5→1 + rotate −45°→0 + blur 2 px, 260 ms | `.mi-icon-swap` · `MI.sig.iconSwap()` · `<IconSwap>` |
+| 7 | Success check | Payment done, form sent | Circle draws 380 ms → tick draws 240 ms → settle scale 1.06 | `.mi-success` · `MI.sig.success()` · `<SuccessCheck>` |
+| 8 | Avatar group hover | Collaborators, "who's here" | Stack spreads 8 px per avatar, hovered one lifts 4 px, name tooltip 140 ms | `.mi-avatars` · `MI.sig.index()` |
+| 9 | Card stack hover | Receipts, files, saved items, "3 more" | Cards fan out 18 px / −14 px / 4° each, 320 ms; also on keyboard focus | `.mi-stack` · `MI.sig.index()` |
+| 10 | Error state shake | Invalid code, wrong password | ±4 px shake once 260 ms, red ring, message, `aria-invalid`; clears on next input | `MI.sig.error()` |
+| 11 | Input clear with dissolve | Search fields, chat composer | Field empties at once; letters drift up 10 px + blur 4 px, 420 ms, 18 ms per letter | `MI.sig.clearDissolve()` |
+| 12 | Skeleton loader and reveal | Feeds, cards, profile blocks | Skeleton fades 200 ms; content unblurs 6 px → 0 and rises 4 px, 360 ms, 50 ms stagger; `aria-busy` false | `.mi-load` · `MI.sig.loaded()` |
+| 13 | Text reveal | Hero headlines, section intros (marketing) | Words rise 35% out of blur 8 px, 520 ms, 35 ms stagger (cap 24 words), once in view; full sentence kept for screen readers | `.mi-text-reveal` · `MI.sig.textReveal()` · `<TextReveal>` |
+| 14 | Shimmer text | "Thinking…", "Analysing…" while work is in progress | Light sweep across the text, 1.6 s linear loop; static readable text when reduced; only while working | `.mi-shimmer-text` |
+| 15 | Organic shimmer | Skeletons for image/media areas | Two soft radial lights drifting 3.2 s / 4.4 s alternate, instead of a mechanical stripe | `.mi-skeleton-organic` |
+| 16 | Dropdown menu morph | Sort/filter menus, account menu | The button itself grows into the menu (clip-path 320 ms), items fade in 30 ms apart; Esc and outside click close, focus returns | `.mi-morph` · `MI.sig.morph()` · `<MorphMenu>` |
+| 17 | Toast open/close | Saved, undo, sent | In from bottom 280 ms, out 180 ms, pause on hover, swipe to dismiss | `.mi-toast` · `MI.toast()` |
+| 18 | Like button | Like, favourite, save | Heart pops 1.25 in 300 ms + 8-dot ring 420 ms + colour | `.mi-like` · `MI.sig.likeBurst()` · `<LikeButton>` |
+| 19 | Learn more hover | "Learn more", "See details" links | Arrow shaft grows (scaleX 0→1) and head slides 4 px, 220 ms; also on keyboard focus | `.mi-learn` |
+| 20 | Checkbox check | Terms, to-do items, settings | Fill 120 ms + tick draws 160 ms + press .92 | `.mi-checkbox` |
+
+Choosing: one signature moment per screen is plenty. 2, 3, 6, 10, 12, 16, 17, 19, 20 are safe in product UI; 1, 8, 9, 13, 18 suit marketing or social surfaces; 4 and 5 are rare-tier and need a reason.
+
 ---
 
 ## 4. Accessibility & input rules (ship with the animation)

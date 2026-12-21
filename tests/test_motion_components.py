@@ -251,6 +251,18 @@ def run(pg, reduced=False):
     except Exception as e:
         check('scroll reveal' + ' (crashed)' + tag, False, str(e).splitlines()[0][:200])
 
+    try:  # sticky header (IntersectionObserver)
+        js("window.scrollTo(0, 0)"); pg.wait_for_timeout(150)
+        js("window.__h = document.querySelector('header'); void MI.stickyHeader(__h)"); pg.wait_for_timeout(200)
+        a = js("__h.classList.contains('is-scrolled')")
+        js("window.scrollTo(0, 400)"); pg.wait_for_timeout(300)
+        c = js("__h.classList.contains('is-scrolled')")
+        js("window.scrollTo(0, 0)"); pg.wait_for_timeout(300)
+        d = js("__h.classList.contains('is-scrolled')")
+        check("sticky header toggles on scroll" + tag, (a, c, d) == (False, True, False), str((a, c, d)))
+    except Exception as e:
+        check("sticky header (crashed)" + tag, False, str(e).splitlines()[0][:200])
+
     try:  # copy helper (clipboard permission granted in context)
         js("window.__b = document.createElement('button'); __b.innerHTML = '<span data-label>Copy</span>'; document.body.append(__b)")
         js("MI.copy(__b, 'hello', { ms: 300 })"); pg.wait_for_timeout(100)

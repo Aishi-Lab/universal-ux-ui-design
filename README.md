@@ -10,7 +10,7 @@
 
 It works in Claude (app and Claude Code), OpenAI Codex, Google Antigravity (`agy`), Gemini CLI, Cursor, and any agent that reads `SKILL.md` or `AGENTS.md`. Default fonts are **Kanit** (Thai, headings) and **Montserrat** (Latin, UI, numbers).
 
-![tests](https://img.shields.io/badge/tests-181%20passing-1F6F5C) ![agents](https://img.shields.io/badge/agents-Claude%20%C2%B7%20Codex%20%C2%B7%20Antigravity%20%C2%B7%20Gemini%20%C2%B7%20Cursor-555555)
+![tests](https://img.shields.io/badge/tests-315%20passing-1F6F5C) ![agents](https://img.shields.io/badge/agents-Claude%20%C2%B7%20Codex%20%C2%B7%20Antigravity%20%C2%B7%20Gemini%20%C2%B7%20Cursor-555555)
 
 ---
 
@@ -20,6 +20,7 @@ It works in Claude (app and Claude Code), OpenAI Codex, Google Antigravity (`agy
 - **Redesigns**: extract the current site's design → score how "AI-looking" it is → redesign → compare before/after scores.
 - **Learn from sites you like**: paste links → get a moodboard → turn it into your own palette (no copying).
 - **Learn from professional sites**: patterns already learned from **144 professional websites** (`references/learned/`), extendable to 1,000+. Real medians for type scale, line height, radius and colour by category.
+- **20 signature interactions**: 3D tilt · number pop-in · text state swaps · confetti burst · gooey plus reveal · icon swap · success check · avatar group hover · card stack hover · error state shake · input clear with dissolve · skeleton loader and reveal · text reveal · shimmer text · organic shimmer · dropdown menu morph · toast open/close · like button · learn more hover · checkbox check. CSS/JS and React versions, each with a demo and tests.
 - **Detailed micro-interactions**: a full motion system with tokens, a catalog of 50 interactions with exact timing and easing, a ready CSS/JS library, React + Motion presets and recipes, animated icons, motion prompts, and a motion linter.
 - **Audits**: AI-look score 0–100, WCAG contrast, screenshots at 4 widths, clipped Thai text detection, axe-core accessibility scan.
 
@@ -129,8 +130,40 @@ python3 compare_designs.py old-site/ new-site/ --md compare.md
 | `react/AnimatedIcon.tsx` | animated icon template (bell, arrow, check) |
 | `react/examples.tsx` | button, `layoutId` tabs, dropdown, modal, drag-to-dismiss bottom sheet, toast stack, reorderable list |
 | `demo.html` | a clickable page showing every interaction |
+| `signature.css` + `signature.js` | the 20 signature interactions (`MI.sig.*`) |
+| `react/signature.tsx` | React versions: `TiltCard`, `NumberPop`, `TextSwap`, `IconSwap`, `SuccessCheck`, `TextReveal`, `MorphMenu`, `LikeButton` |
+| `signature-demo.html` | all 20, numbered, to try in the browser |
 
 The rules behind them are in `references/micro-interactions.md`: a frequency gate (high-frequency and keyboard actions get no animation), a named purpose, the cheapest tool, tokens, accessibility and a review checklist.
+
+## 20 signature interactions
+
+Open `assets/motion/signature-demo.html` to try them. Specs, when to use each, and which are safe for everyday product UI are in `references/micro-interactions.md` §3b.
+
+| # | Interaction | # | Interaction |
+|---|---|---|---|
+| 1 | 3D tilt | 11 | Input clear with dissolve |
+| 2 | Number pop-in | 12 | Skeleton loader and reveal |
+| 3 | Text state swaps | 13 | Text reveal |
+| 4 | Confetti burst | 14 | Shimmer text |
+| 5 | Gooey plus reveal | 15 | Organic shimmer |
+| 6 | Icon swap | 16 | Dropdown menu morph |
+| 7 | Success check | 17 | Toast open/close |
+| 8 | Avatar group hover | 18 | Like button |
+| 9 | Card stack hover | 19 | Learn more hover |
+| 10 | Error state shake | 20 | Checkbox check |
+
+```html
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/motion/signature.css">
+<script src="assets/motion/motion.js"></script>
+<script src="assets/motion/signature.js"></script>
+<script>
+  MI.sig.number(document.querySelector('#total'), 12899);   // number pop-in
+  MI.sig.swap(document.querySelector('#save-label'), 'Saved'); // text state swap
+  MI.sig.morph(document.querySelector('.mi-morph'));          // dropdown morph
+</script>
+```
 
 ## References (`references/`)
 
@@ -168,8 +201,9 @@ bash tests/run_all.sh
 | Suite | Checks | What it covers |
 |---|---|---|
 | `tests/test_scripts.sh` | 40 | every Python tool on fixtures, `install.sh` (global, project, `--copy`, uninstall in a sandbox home), integration files, `SKILL.md` frontmatter, every file the docs mention |
-| `tests/test_motion_components.py` | 89 | each CSS/JS micro-interaction driven in Chromium (state, computed style, timing), run twice: normal and reduced motion, plus a mobile overflow check |
-| `tests/test_react_components.py` | 52 | strict TypeScript check, esbuild bundle, then every React + Motion component rendered and driven in Chromium (including drag-to-dismiss), normal and reduced motion |
+| `tests/test_motion_components.py` | 91 | each CSS/JS micro-interaction driven in Chromium (state, computed style, timing), run twice: normal and reduced motion, plus a mobile overflow check |
+| `tests/test_signature_components.py` | 112 | all 20 signature interactions driven in Chromium, normal and reduced motion (movement off, state kept), plus touch checks |
+| `tests/test_react_components.py` | 72 | strict TypeScript check, esbuild bundle, then every React + Motion component (including the signature ones) rendered and driven in Chromium, normal and reduced motion |
 
 The React suite installs its own dev dependencies into `tests/react/` on first run (Node 18+).
 
